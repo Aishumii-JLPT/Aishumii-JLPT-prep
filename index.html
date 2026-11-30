@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>N3 Study Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: dreamy pink sky header with rose trim; tabbed workspace below; one column on phones, quest card + side panels on wide screens. */
+:root{
+  --paper:#FFF5F9; --surface:#FFFFFF; --ink:#3B1F33; --muted:#85607A; --line:#F1D2E1; --grid:#FBE6EF;
+  --ai:#C2337A; --ai-soft:#FDE3EF; --shu:#D14A8B; --shu-soft:#FBE0EC; --ok:#2E8A5C;
+  --gold:#C9719A; --gold-soft:#F9E2EC;
+  --el-wind:#1E8F86; --el-geo:#B0731A; --el-electro:#8A48C9; --el-hydro:#2D72C2; --el-dendro:#4A8E2C; --el-cryo:#2B8CA8; --el-pyro:#D0436B; --el-plain:#7A6880;
+  --hero-bg1:#FFE4F0; --hero-bg2:#F8C3DC; --hero-bg3:#E6D4FF; --hero-ink:#4A1838; --hero-muted:#8B5579; --hero-gold:#C2337A;
+  --hero-card:rgba(255,255,255,.62); --hero-line:rgba(194,51,122,.32); --hero-track:rgba(194,51,122,.14); --hero-glow:rgba(255,120,180,.45);
+  --f-fantasy:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1A0F1A; --surface:#261627; --ink:#F7E6EF; --muted:#C9A3B8; --line:#46293F; --grid:#2E1B2D;
+  --ai:#FF8CC0; --ai-soft:#3D1F36; --shu:#FF9CCB; --shu-soft:#40203A; --ok:#6CC28E; --gold:#F2A7C6; --gold-soft:#3A2233;
+  --el-wind:#5ED8C7; --el-geo:#E9BC5E; --el-electro:#C59BF5; --el-hydro:#79B8F5; --el-dendro:#93D564; --el-cryo:#8FDDEC; --el-pyro:#FF8BA7; --el-plain:#B4A2B6;
+  --hero-bg1:#2B0F2B; --hero-bg2:#5A1F4E; --hero-bg3:#33215C; --hero-ink:#FFE8F3; --hero-muted:#E0B3CC; --hero-gold:#FF9CCB;
+  --hero-card:rgba(255,255,255,.07); --hero-line:rgba(255,156,203,.45); --hero-track:rgba(255,255,255,.14); --hero-glow:rgba(255,140,192,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1A0F1A; --surface:#261627; --ink:#F7E6EF; --muted:#C9A3B8; --line:#46293F; --grid:#2E1B2D;
+  --ai:#FF8CC0; --ai-soft:#3D1F36; --shu:#FF9CCB; --shu-soft:#40203A; --ok:#6CC28E; --gold:#F2A7C6; --gold-soft:#3A2233;
+  --el-wind:#5ED8C7; --el-geo:#E9BC5E; --el-electro:#C59BF5; --el-hydro:#79B8F5; --el-dendro:#93D564; --el-cryo:#8FDDEC; --el-pyro:#FF8BA7; --el-plain:#B4A2B6;
+  --hero-bg1:#2B0F2B; --hero-bg2:#5A1F4E; --hero-bg3:#33215C; --hero-ink:#FFE8F3; --hero-muted:#E0B3CC; --hero-gold:#FF9CCB;
+  --hero-card:rgba(255,255,255,.07); --hero-line:rgba(255,156,203,.45); --hero-track:rgba(255,255,255,.14); --hero-glow:rgba(255,140,192,.45); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+a{color:var(--ai)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header on manuscript-paper grid */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:18px;color:var(--hero-ink);
+  background:radial-gradient(ellipse at 88% -25%,var(--hero-bg3) 0%,transparent 60%),radial-gradient(ellipse at 0% 125%,var(--hero-bg2) 0%,transparent 60%),linear-gradient(170deg,var(--hero-bg1),var(--hero-bg2));border-bottom:2px solid var(--hero-gold)}
+.hero .wrap{position:relative}
+.sky,.sky::after{position:absolute;inset:0;pointer-events:none}
+.sky{background-image:radial-gradient(1.5px 1.5px at 8% 20%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 18% 70%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 33% 35%,#F06BAA 50%,transparent 52%),radial-gradient(1px 1px at 47% 82%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 58% 15%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 71% 55%,#F06BAA 50%,transparent 52%),radial-gradient(1px 1px at 84% 28%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 93% 76%,#fff 50%,transparent 52%);opacity:.75}
+.sky::after{content:"";background-image:radial-gradient(1.5px 1.5px at 13% 48%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 26% 12%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 40% 62%,#B48CFF 50%,transparent 52%),radial-gradient(1px 1px at 64% 88%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 77% 9%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 89% 47%,#B48CFF 50%,transparent 52%)}
+@media (prefers-reduced-motion:no-preference){.sky::after{animation:twinkle 3.5s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.2}to{opacity:1}}}
+.hero-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero .kicker{color:var(--hero-gold)}
+h1{font-family:var(--f-fantasy);font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.15;margin:4px 0 6px;text-wrap:balance;letter-spacing:.02em;text-shadow:0 0 26px var(--hero-glow);font-style:italic}
+h1 .jp{font-family:var(--f-display);color:var(--hero-gold)}
+.sub{color:var(--hero-muted);margin:0;max-width:60ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--hero-card);border:1px solid var(--hero-line);backdrop-filter:blur(4px);border-radius:10px;padding:10px 14px;min-width:100px;color:var(--hero-ink)}
+.stat b{display:block;font-family:var(--f-fantasy);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--hero-gold)}
+.stat span{font-size:12px;color:var(--hero-muted)}
+.stat.ar{min-width:180px}
+.stat .lbl{display:block;font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.xp{height:5px;border-radius:99px;background:var(--hero-track);margin:6px 0 4px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B48CFF,var(--hero-gold))}
+.bar{height:6px;background:var(--hero-track);border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#FF9CCB,var(--hero-gold));width:0}
+.barlbl{font-family:var(--f-mono);font-size:11px;color:var(--hero-muted);margin-top:6px;letter-spacing:.04em}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center}
+.tabs a{text-decoration:none;color:var(--muted);padding:12px 12px;border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--shu)}
+.sync{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;padding-left:12px}
+.sync::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:1px}
+.sync.cloud::before{background:var(--ok)} .sync.saving::before{background:var(--ai)} .sync.error::before{background:var(--shu)}
+
+main{padding-block:24px 130px}
+section[hidden]{display:none}
+h2{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:0 0 6px}
+.muted{color:var(--muted)}
+
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:820px){.today{grid-template-columns:minmax(0,1fr)}}
+.daycard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.dayhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.daydate{font-family:var(--f-display);font-size:30px;font-weight:800;line-height:1.1}
+.daymeta{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.focus{margin:10px 0 0;color:var(--muted)}
+.banner{margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--ai-soft);color:var(--ink);font-size:14px}
+.banner.key{background:var(--shu-soft)}
+.tasks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.task{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.task:hover{border-color:var(--ai)}
+.task input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--shu);cursor:pointer}
+.task.done .tl{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--ai-soft);color:var(--ai);white-space:nowrap;margin-top:2px}
+.tag .j{font-family:var(--f-display);margin-right:4px}
+.tl{font-weight:500}
+.td{font-size:13px;color:var(--muted);margin-top:2px}
+.min{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap;margin-top:3px}
+@media (max-width:520px){.task{grid-template-columns:auto minmax(0,1fr) auto}.task .tag{grid-column:2;justify-self:start;margin:0}.task .body{grid-column:2}.task .min{grid-column:3;grid-row:1}}
+.daynav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--ai)}
+.btn.primary{background:var(--ai);color:var(--surface);border-color:var(--ai)}
+.btn:disabled{opacity:.45;cursor:default}
+.stamp{position:absolute;right:18px;top:70px;width:92px;height:92px;border:3px solid var(--shu);border-radius:50%;color:var(--shu);display:grid;place-items:center;
+  font-family:var(--f-display);font-weight:800;font-size:40px;transform:rotate(-12deg);opacity:.85;pointer-events:none}
+.stamp small{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-align:center;margin-top:-30px}
+@media (prefers-reduced-motion:no-preference){.stamp.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:rotate(-12deg) scale(1.6);opacity:0}}}
+.side{display:grid;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel ul{margin:6px 0 0;padding-left:18px}
+.panel li{margin:2px 0}
+.weekmini{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+
+/* calendar cells */
+.cell{aspect-ratio:1;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface);display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:12px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
+.cell:hover{border-color:var(--ai)}
+.cell .fill{position:absolute;left:0;bottom:0;right:0;background:var(--ai-soft);border-radius:0 0 5px 5px}
+.cell .n{position:relative}
+.cell.done{border-color:var(--shu);color:var(--shu)}
+.cell.done .n{font-family:var(--f-display);font-size:15px;font-weight:800}
+.cell.today{outline:2px solid var(--ai);outline-offset:1px}
+.cell.sel{background:var(--ai-soft)}
+.cell.exam{background:var(--el-pyro);color:var(--surface);border-color:var(--el-pyro)}
+
+/* plan */
+.phase{margin-top:28px}
+.phase-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.phase-h .jp{font-family:var(--f-display);color:var(--shu);font-size:22px;font-weight:800}
+.week{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.week .wl b{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:500;display:block}
+.week .wl span{font-size:14px}
+.week .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+@media (max-width:620px){.week{grid-template-columns:minmax(0,1fr);gap:6px}}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;font-size:11px;color:var(--muted);text-align:center;font-family:var(--f-mono)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);display:inline-block;background:var(--surface)}
+
+/* materials & exam */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.item .jp{font-family:var(--f-display);color:var(--muted);font-size:14px}
+.item .when{font-family:var(--f-mono);font-size:11px;color:var(--ai);letter-spacing:.04em;text-transform:uppercase}
+.item p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.item a{font-size:14px;margin-top:6px;word-break:break-word}
+.sect{margin-top:32px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.rules{counter-reset:r;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;max-width:70ch}
+.rules li{padding-left:34px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--shu);color:var(--shu);display:grid;place-items:center;font-size:12px;font-family:var(--f-mono)}
+.prose{max-width:68ch}
+
+/* flashcards */
+.decks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.deck{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:140px}
+.deck[aria-selected="true"]{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai)}
+.deck b{font-size:14px}
+.deck span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.deck .due{color:var(--shu)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.modes .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flash{margin-top:16px;max-width:620px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 22px;min-height:280px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.flash .meta{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;align-self:stretch;display:flex;justify-content:space-between}
+.flash .front{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.25;margin:10px 0;word-break:keep-all;overflow-wrap:anywhere}
+.flash .front.kanji{font-size:96px;line-height:1}
+.flash .back{display:grid;gap:8px;background:var(--surface);padding:12px 14px;border-radius:10px;border:1px solid var(--line);align-self:stretch;text-align:left}
+.flash .back .mean{font-weight:700;font-size:17px}
+.flash .back .ex{font-size:16px}
+.flash .back .exen{font-size:13px;color:var(--muted)}
+.flash .rd{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.flash .rd dt{font-size:12px;color:var(--muted);padding-top:2px}
+.flash .rd dd{margin:0}
+.rate{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:auto}
+.rate .btn small{display:block;font-size:11px;color:var(--muted)}
+.rate .again{border-color:var(--shu);color:var(--shu)}
+.search{display:grid;gap:4px;margin-top:16px;max-width:360px}
+.search input,.libname{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.box{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+/* library */
+.file{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.file .ft{font-family:var(--f-mono);font-size:11px;color:var(--ai);text-transform:uppercase;letter-spacing:.06em}
+.file .fn{font-weight:700;overflow-wrap:anywhere}
+.file .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.file a.btn{text-decoration:none;color:var(--ink)}
+.btn.danger{border-color:var(--shu);color:var(--shu)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted);grid-column:1/-1}
+/* day links */
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;font:inherit;font-size:12.5px;line-height:1.3;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ai);text-decoration:none;cursor:pointer;font-weight:500;max-width:100%;overflow-wrap:anywhere}
+.chip:hover{border-color:var(--ai)}
+.chip.study{background:var(--ai-soft);border-color:transparent;color:var(--ai)}
+.chip.study:hover{border-color:var(--ai)}
+.chip.faint{color:var(--muted);border-style:dashed}
+.setbar{margin-top:16px;max-width:620px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:var(--ai-soft);font-size:14px}
+.flash .front.word{font-size:clamp(34px,8vw,52px)}
+/* adventure theme */
+h2{font-family:var(--f-fantasy);font-style:italic;font-weight:700;font-size:28px;letter-spacing:.01em}
+.panel h3,.phase-h h3{font-family:var(--f-fantasy);letter-spacing:.02em}
+.tabs a[aria-current="page"]{border-bottom-color:var(--gold)}
+.daycard{border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--gold-soft)}
+.daycard[data-el="wind"]{border-top:4px solid var(--el-wind)}
+.daycard[data-el="geo"]{border-top:4px solid var(--el-geo)}
+.daycard[data-el="electro"]{border-top:4px solid var(--el-electro)}
+.daycard[data-el="pyro"]{border-top:4px solid var(--el-pyro)}
+.realm{color:var(--gold)}
+.tag{--c:var(--el-plain);color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.t-anki,.t-vocab{--c:var(--el-wind)}.t-grammar{--c:var(--el-electro)}.t-kanji{--c:var(--el-geo)}.t-listening{--c:var(--el-hydro)}.t-reading,.t-fun{--c:var(--el-dendro)}.t-review{--c:var(--el-cryo)}.t-mock{--c:var(--el-pyro)}
+.task.done{background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:99px;padding:10px 18px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+.toast b{color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.toast{animation:rise .3s ease-out}@keyframes rise{from{transform:translate(-50%,12px);opacity:0}}}
+/* wishes */
+.banner{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);border:1px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--surface);margin-top:8px}
+@media (max-width:640px){.banner{grid-template-columns:minmax(0,1fr)}}
+.banner-art{min-height:220px;position:relative;background:radial-gradient(circle at 50% 42%,#FFF0F7,#F7BCD8 58%,#D9B8FF 100%);display:grid;place-items:center;overflow:hidden}
+.banner-art .glyph{position:relative;font-family:var(--f-display);font-weight:800;font-size:112px;line-height:1;color:#B8296F;text-shadow:0 0 28px rgba(255,255,255,.9)}
+.banner-art .ring{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border:1px solid rgba(184,41,111,.4);border-radius:50%}
+.banner-art .ring.r2{width:150px;height:150px;margin:-75px 0 0 -75px;border-style:dashed}
+@media (prefers-reduced-motion:no-preference){.banner-art .ring{animation:spin 40s linear infinite}.banner-art .ring.r2{animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}}
+.banner-body{padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.wishbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wishbar .bal{font-family:var(--f-fantasy);font-size:18px;margin-right:auto}
+.wishbar .bal b{color:var(--gold);font-variant-numeric:tabular-nums}
+.wishbtn{border-color:var(--gold);background:var(--gold-soft);font-weight:700}
+.pulls{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:18px}
+.pull{--r:var(--el-hydro);border:1px solid var(--r);border-radius:12px;background:var(--surface);padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--r) 30%,transparent),0 6px 18px color-mix(in srgb,var(--r) 22%,transparent)}
+.pull.r5{--r:var(--gold)}.pull.r4{--r:var(--el-electro)}.pull.r3{--r:var(--el-hydro)}
+.pull .stars{color:var(--r);font-size:12px;letter-spacing:1px}
+.pull .g{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
+.pull .m{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.pull .new{font-family:var(--f-mono);font-size:10px;color:var(--r);letter-spacing:.08em}
+@media (prefers-reduced-motion:no-preference){.pulls.fresh .pull{animation:reveal .45s ease-out both}@keyframes reveal{from{transform:translateY(10px) scale(.9);opacity:0}}}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px}
+.coll .pull{padding:8px 6px;box-shadow:none}
+.coll .pull .g{font-size:21px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.filters .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.player{display:inline-flex;gap:8px;align-items:baseline;margin-top:12px;padding:4px 14px;border-radius:99px;background:var(--hero-card);border:1px solid var(--hero-line);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.player b{font-family:var(--f-fantasy);font-style:italic;font-size:18px;letter-spacing:.01em;text-transform:none;color:var(--hero-gold)}
+/* mascot */
+.mascot{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.mascot>*{pointer-events:auto}
+.m-body{width:76px;height:76px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 12px rgba(194,51,122,.28));flex:none}
+.m-body svg{width:100%;height:100%;display:block}
+.m-body:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:50%}
+.bubble{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:16px 16px 4px 16px;padding:10px 12px;max-width:min(260px,calc(100vw - 120px));box-shadow:0 8px 24px rgba(0,0,0,.14);margin-bottom:30px;font-size:14px;line-height:1.5}
+.bubble .who{font-family:var(--f-fantasy);font-style:italic;font-weight:700;color:var(--ai);font-size:15px;display:block}
+.bubble p{margin:2px 0 8px}
+.m-acts{display:flex;gap:6px;flex-wrap:wrap}
+.m-acts button{font:inherit;font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.m-acts button:hover{border-color:var(--ai);color:var(--ai)}
+.mascot.mini .m-body{width:46px;height:46px;opacity:.85}
+@media (prefers-reduced-motion:no-preference){
+ .m-body svg{animation:bob 3.2s ease-in-out infinite}
+ .m-body.cheer svg{animation:hop .6s ease-out,bob 3.2s ease-in-out .6s infinite}
+ .bubble:not([hidden]){animation:pop-in .25s ease-out}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+ @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.06,.95)}70%{transform:translateY(0) scale(.96,1.04)}100%{transform:none}}
+ @keyframes pop-in{from{transform:translateY(6px) scale(.95);opacity:0}}
+}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-row">
+      <div>
+        <div class="kicker">✧ Adventure log · JLPT N3 · July 2027 ✧</div>
+        <h1>N3 Study Planner <span class="jp">冒険</span></h1>
+        <p class="sub">Clear your daily quests to earn Star Jade, then spend it on wishes for rare kanji and grammar cards. The final boss is JLPT N3 on Sunday 4 July 2027.</p>
+        <div class="player">✧ Player <b>aishumii</b></div>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat ar"><span class="lbl">Adventure Rank</span><b id="s-ar">1</b><div class="xp"><i id="s-xp"></i></div><span id="s-xptext">0 / 10 XP to AR 2</span></div>
+        <div class="stat"><b id="s-jade">0</b><span>Star Jade ✦</span></div>
+        <div class="stat"><b id="s-left">–</b><span>days to the boss</span></div>
+        <div class="stat"><b id="s-streak">0</b><span>day streak</span></div>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="s-bar"></i></div>
+    <div class="barlbl"><span id="s-done">0</span> / 210 days cleared</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#today" data-view="today">Daily quests</a>
+    <a href="#plan" data-view="plan">Adventure map</a>
+    <a href="#cards" data-view="cards">Flashcards</a>
+    <a href="#wish" data-view="wish">Wishes ✦</a>
+    <a href="#materials" data-view="materials">Tests &amp; materials</a>
+    <a href="#library" data-view="library">My library</a>
+    <a href="#exam" data-view="exam">Exam guide</a>
+    <span class="sync" id="sync">Saved in this browser</span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-today" aria-label="Day plan">
+    <div class="today">
+      <article class="daycard" id="daycard"></article>
+      <aside class="side">
+        <div class="panel">
+          <h3>This week</h3>
+          <div class="muted" id="wk-title" style="font-size:14px"></div>
+          <div class="dow" style="margin-top:10px"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="weekmini" id="wk-mini"></div>
+        </div>
+        <div class="panel">
+          <h3>Targets for this phase</h3>
+          <ul id="ph-targets"></ul>
+        </div>
+        <div class="panel">
+          <h3>If you miss a day</h3>
+          <p class="muted" style="margin:0;font-size:14px">Do your Anki reviews, then carry on with today's plan. Don't do two days at once. Each day stays open, so you can tick it off later.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-plan" aria-label="Adventure map" hidden>
+    <h2>Adventure map</h2>
+    <p class="muted">Tap any day to open its checklist. A day gets a 済 stamp when every task is ticked.</p>
+    <div class="legend">
+      <span><i style="border-color:var(--shu)"></i>Stamped (all done)</span>
+      <span><i style="background:var(--ai-soft)"></i>Partly done</span>
+      <span><i style="outline:2px solid var(--ai)"></i>Today</span>
+      <span><i style="background:var(--shu);border-color:var(--shu)"></i>Exam day</span>
+    </div>
+    <div id="plan"></div>
+  </section>
+
+  <section id="v-cards" aria-label="Flashcards" hidden>
+    <h2>Flashcards</h2>
+    <p class="muted prose">1,505 cards: N5–N3 grammar, N5–N3 kanji and 624 N3 words. Each task in the Day plan opens that day's exact cards. Here you can also study whatever is due in a deck: cards you know come back less often, and cards you miss come back the same day.</p>
+    <div class="decks" id="deck-list" role="tablist" aria-label="Decks"></div>
+    <div class="modes">
+      <button class="btn" type="button" id="mode-study" aria-pressed="true">Study</button>
+      <button class="btn" type="button" id="mode-browse" aria-pressed="false">Browse all</button>
+      <button class="btn" type="button" id="export" hidden>Download for Anki</button>
+    </div>
+    <div id="study"></div>
+    <div id="browse" hidden>
+      <label class="search"><span class="muted" style="font-size:13px">Search this deck</span><input id="q" type="search" placeholder="e.g. ように, 思, should"></label>
+      <div class="tablewrap"><table id="browse-table"></table></div>
+    </div>
+  </section>
+
+  <section id="v-materials" aria-label="Tests and materials" hidden>
+    <h2>Tests &amp; materials</h2>
+    <p class="muted prose">Official practice test papers, Anki decks, and the books to buy. Links open on the original sites. The jlpt.jp files are free and official.</p>
+    <div id="materials"></div>
+  </section>
+
+  <section id="v-library" aria-label="My library" hidden>
+    <h2>My library</h2>
+    <p class="muted prose">Keep PDFs of the books you own here, along with your notes and downloaded test papers, so everything is in one place. Only you can see this page. Files can be up to 20 MB each.</p>
+    <div class="panel" style="margin-top:16px">
+      <div id="lib-upload" hidden>
+        <label class="btn primary" for="lib-file" style="display:inline-block">Add files</label>
+        <input id="lib-file" type="file" accept="application/pdf,image/*,text/plain,text/markdown,text/csv" multiple hidden>
+        <span class="muted" id="lib-status" style="font-size:13px;margin-left:8px">PDF, images or text files</span>
+      </div>
+    </div>
+    <div id="lib-list" class="grid2"></div>
+  </section>
+
+  <section id="v-wish" aria-label="Wishes" hidden>
+    <div class="banner">
+      <div class="banner-art" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><span class="glyph">言</span></div>
+      <div class="banner-body">
+        <div class="kicker">Card banner</div>
+        <h2 style="margin:0">Words Beneath the Stars</h2>
+        <p class="muted" style="margin:0">Each wish costs 160 Star Jade and adds one card to your collection. 5★ cards are N3 grammar. 4★ cards are N3 kanji and N4 grammar. 3★ cards are N3 words, N5–N4 kanji and N5 grammar. You get a 4★ or better at least every 10 wishes, and a 5★ within 40.</p>
+        <div class="wishbar">
+          <span class="bal">Balance <b id="w-bal">0</b> ✦</span>
+          <button class="btn wishbtn" type="button" id="w1">Wish ×1 · 160 ✦</button>
+          <button class="btn wishbtn" type="button" id="w10">Wish ×10 · 1,600 ✦</button>
+        </div>
+        <p class="muted" id="w-next" style="margin:0;font-size:13px"></p>
+        <p id="w-msg" style="margin:0;font-size:14px;color:var(--el-pyro)" aria-live="polite"></p>
+        <p class="muted" style="margin:0;font-size:13px">Earn Star Jade by studying: 10 for each task you tick, 60 for each day you clear, and 2 for each new flashcard you learn.</p>
+      </div>
+    </div>
+    <div id="w-results" class="pulls"></div>
+    <div class="sect">
+      <h3 style="font-size:18px;font-family:var(--f-fantasy)">Your collection</h3>
+      <p class="muted" id="w-count" style="margin:0;font-size:13px"></p>
+      <div class="filters"><button class="btn" type="button" data-rf="0">All</button><button class="btn" type="button" data-rf="5">5★</button><button class="btn" type="button" data-rf="4">4★</button><button class="btn" type="button" data-rf="3">3★</button></div>
+      <div id="w-coll" class="coll"></div>
+    </div>
+  </section>
+
+  <section id="v-exam" aria-label="Exam guide" hidden>
+    <h2>Exam guide</h2>
+    <div id="exam"></div>
+  </section>
+</main>
+
+<div class="mascot" id="mascot">
+  <div class="bubble" id="m-bubble" role="status" aria-live="polite" hidden>
+    <span class="who">Mochi</span>
+    <p id="m-text"></p>
+    <div class="m-acts"><button type="button" id="m-more">Another one</button><button type="button" id="m-hide">Hide Mochi</button></div>
+  </div>
+  <button type="button" class="m-body" id="m-body" aria-label="Mochi, your study buddy. Tap for encouragement">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <g transform="rotate(-14 28 26)"><ellipse cx="28" cy="20" rx="7.5" ry="16" fill="#FFFFFF" stroke="#E0649F" stroke-width="2"/><ellipse cx="28" cy="21" rx="3.6" ry="11" fill="#FFC4DD"/></g>
+      <g transform="rotate(14 52 26)"><ellipse cx="52" cy="20" rx="7.5" ry="16" fill="#FFFFFF" stroke="#E0649F" stroke-width="2"/><ellipse cx="52" cy="21" rx="3.6" ry="11" fill="#FFC4DD"/></g>
+      <ellipse cx="40" cy="52" rx="27" ry="23" fill="#FFFFFF" stroke="#E0649F" stroke-width="2"/>
+      <ellipse cx="40" cy="60" rx="16" ry="10" fill="#FFF0F6"/>
+      <path d="M40 22.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#FFD36E" stroke="#E2A43C" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M28.5 50q4-5 8 0M43.5 50q4-5 8 0" fill="none" stroke="#5A2147" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="26.5" cy="57" rx="4.6" ry="2.7" fill="#FF8FBF" opacity=".75"/>
+      <ellipse cx="53.5" cy="57" rx="4.6" ry="2.7" fill="#FF8FBF" opacity=".75"/>
+      <path d="M37 57.5q3 3.2 6 0" fill="none" stroke="#5A2147" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="29" cy="73" rx="6" ry="3.6" fill="#FFFFFF" stroke="#E0649F" stroke-width="1.6"/>
+      <ellipse cx="51" cy="73" rx="6" ry="3.6" fill="#FFFFFF" stroke="#E0649F" stroke-width="1.6"/>
+      <path d="M66 30l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#FF8CC0"/>
+      <path d="M12 38l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#B48CFF"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function(){
+"use strict";
+const PLAYER="aishumii";
+const DAY=864e5, START=Date.UTC(2026,11,7), TOTAL=210;
+const dateOf=i=>new Date(START+i*DAY);
+const keyOf=i=>dateOf(i).toISOString().slice(0,10);
+const fmtLong=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const fmtShort=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+function todayIdx(){const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-START)/DAY);}
+
+/* ---------- plan data ---------- */
+const PHASES=[
+ {id:1,jp:"復習",name:"Rebuild N5 & N4",from:1,to:6,targets:["Finish Minna no Nihongo L1–50 again","About 1,500 words (Kaishi 1.5k deck)","About 300 kanji (N5 + N4)","Week 6 checkpoint: at least 60% on an N4 mock"]},
+ {id:2,jp:"学習",name:"N3 content",from:7,to:22,targets:["Sou Matome N3: Grammar, Kanji, Vocab, Reading, Listening","About 3,700 words total by week 22","About 650 kanji total","Register for the July exam in March"]},
+ {id:3,jp:"演習",name:"Exam practice",from:23,to:28,targets:["One timed section every weekday","A full timed mock every Saturday","Log every wrong answer with the reason","Long reading passage in 8 minutes or less"]},
+ {id:4,jp:"仕上げ",name:"Final weeks",from:29,to:30,targets:["Final full mock on Sat 26 June","Review only: mistake log and grammar notes","Admit card, ID, HB pencils, eraser, watch","Rest well before Sunday 4 July"]}
+];
+const WEEK_TITLES=[
+ "Diagnostic test, kana check, Minna L1–12","Minna L13–25 (finishes N5)","Minna L26–33 (N4)","Minna L34–41 (holiday week: keep it light)","Minna L42–50 (finishes N4)","N4 mock and fixing weak spots",
+ "Sou Matome Grammar + Kanji, book week 1","Sou Matome Grammar + Kanji, book week 2","Sou Matome Grammar + Kanji, book week 3","Sou Matome Grammar + Kanji, book week 4","Sou Matome Grammar + Kanji, book week 5","Sou Matome Grammar + Kanji, book week 6",
+ "Sou Matome Vocab + Reading, book week 1 (register for July!)","Sou Matome Vocab + Reading, book week 2","Sou Matome Vocab + Reading, book week 3","Sou Matome Vocab + Reading, book week 4","Sou Matome Vocab + Reading, book week 5","Sou Matome Vocab + Reading, book week 6",
+ "Listening book + Shin Kanzen Master grammar","Listening book + Shin Kanzen Master grammar","Listening book + Shin Kanzen Master grammar","Listening book + first full N3 mock",
+ "Timed sections + mock 1","Timed sections + mock 2","Timed sections + mock 3","Timed sections + mock 4","Timed sections + mock 5","Timed sections + mock 6",
+ "Light review + final mock","Exam week"
+];
+const MINNA=[
+ ["Diagnostic: official N4 sample test from jlpt.jp, timed","Kana check (hiragana + katakana), then Minna L1–2","Minna L3–5","Minna L6–8","Minna L9–12"],
+ ["Minna L13–15","Minna L16–18","Minna L19–21","Minna L22–23","Minna L24–25"],
+ ["Minna L26–27","Minna L28–29","Minna L30–31","Minna L32","Minna L33"],
+ ["Minna L34–35","Minna L36–37","Minna L38–39","Minna L40","Minna L41"],
+ ["Minna L42–43","Minna L44–45","Minna L46–47","Minna L48","Minna L49–50"],
+ ["N4 full mock, timed (jlpt.jp sample or a practice book)","Mark the mock and log every wrong answer","Redo the 3 weakest Minna lessons from the mock","Redo the grammar points you got wrong, 5 sentences each","N4 reading + listening practice set"]
+];
+const MOCKS=["JLPT Official Practice Workbook N3, test 1","Shin Kanzen Master or Sou Matome mock test","Official N3 sample test from jlpt.jp","Any fresh N3 mock book, test 1","Official Practice Workbook N3, test 2 (or a second mock book test)","Any fresh N3 mock book, test 2"];
+const SECTIONS=[
+ ["vocab","Vocabulary section (文字・語彙), timed 30 min","Mark it, then add every missed word to Anki"],
+ ["grammar","Grammar section (文法), timed 25 min","Write 2 sentences for each grammar point you missed"],
+ ["reading","Reading section (読解), timed 45 min","Aim for 8 minutes or less per long passage"],
+ ["listening","Listening section (聴解), 40 min, no pausing","Re-listen to every missed question with the script"],
+ ["review","Your weakest section again","Pick it from this week's scores, then update the mistake log"]
+];
+const KEY={
+ 0:"Diagnostic day. Your score decides how fast you move through Phase 1.",
+ 35:"Checkpoint: N4 mock today. Aim for at least 60%.",
+ 41:"Checkpoint: if the N4 mock was well above 60%, you can start Phase 2 early.",
+ 84:"Registration: check the July 2027 JLPT dates on jlpt.jp or with your exam centre. In India it usually opens around March.",
+ 152:"First full N3 mock. Around 80–95 out of 180 is normal at this stage.",
+ 202:"Final full mock. After today, review only.",
+ 207:"Pack tonight: admit card, photo ID, HB pencils, eraser, analogue watch.",
+ 209:"Boss battle: JLPT N3. You've trained for 210 days. 頑張って！"
+};
+const TAGS={anki:["単語","Anki"],grammar:["文法","Grammar"],kanji:["漢字","Kanji"],listening:["聴解","Listening"],reading:["読解","Reading"],review:["復習","Review"],mock:["模試","Mock"],vocab:["語彙","Vocab"],fun:["楽しむ","Immersion"],log:["記録","Log"],admin:["準備","Prep"]};
+const U={
+ n4v:"https://www.jlpt.jp/samples/sample2018/pdf/N4V.pdf",n4g:"https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf",
+ n3v:"https://www.jlpt.jp/samples/sample2018/pdf/N3V.pdf",n3g:"https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf",
+ n3r:"https://www.jlpt.jp/samples/sample2018/pdf/N3R.pdf",n3l:"https://www.jlpt.jp/samples/sample2018/pdf/N3L.pdf",
+ n3m:"https://www.jlpt.jp/samples/pdf/N3-mondai.pdf",wb:"https://www.jlpt.jp/e/samples/sampleindex.html",s09:"https://www.jlpt.jp/e/samples/sample09.html",
+ jlpt:"https://www.jlpt.jp/e/",nhk:"https://www3.nhk.or.jp/news/easy/",tadoku:"https://tadoku.org/japanese/en/",
+ moriN4:"https://www.youtube.com/results?search_query=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E6%A3%AE+N4",
+ moriN3:"https://www.youtube.com/results?search_query=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E6%A3%AE+N3",
+ teppei:"https://www.youtube.com/results?search_query=Nihongo+con+Teppei+for+beginners",
+ aojN5:"https://www.youtube.com/@AOJLanguageSchool/search?query=n5",aojN4:"https://www.youtube.com/@AOJLanguageSchool/search?query=n4",aojN3:"https://www.youtube.com/@AOJLanguageSchool/search?query=n3",
+ jpod:"https://www.japanesepod101.com/",ankiweb:"https://ankiweb.net/decks"
+};
+const LK={
+ ext:(l,u)=>({l,u}),set:(l,set)=>({l,set}),deck:(l,deck,mode)=>({l,deck,mode:mode||"study"}),lib:kind=>({lib:kind}),dyn:(kind,set)=>({dyn:kind,set})
+};
+const MINNA_R=[[null,[1,2],[3,5],[6,8],[9,12]],[[13,15],[16,18],[19,21],[22,23],[24,25]],[[26,27],[28,29],[30,31],[32,32],[33,33]],[[34,35],[36,37],[38,39],[40,40],[41,41]],[[42,43],[44,45],[46,47],[48,48],[49,50]]];
+const K12=281; /* N5 + N4 kanji in the built-in decks */
+const kRange=(wi,dow)=>{const n=wi*5+dow-1;if(n<0)return null;const a=n*10+1;if(a>K12)return null;return [a,Math.min(a+9,K12)];};
+const kSet=r=>({decks:["k5","k4"],from:r[0]-1,to:r[1]});
+const part=(deck,n,of)=>({decks:[deck],part:n,of});
+const T=(tag,t,d,m,links)=>({tag,t,d,m,links:links||[]});
+const FUN=[LK.ext("NHK Easy News",U.nhk),LK.ext("Teppei podcast",U.teppei)];
+
+function buildDay(i){
+ const w=Math.floor(i/7)+1, dow=i%7; /* 0=Mon … 6=Sun */
+ const ph=PHASES.find(p=>w>=p.from&&w<=p.to);
+ const tasks=[];
+ const ankiNew=ph.id===1?"30 new Kaishi 1.5k cards + all reviews. Suspend cards you already know.":ph.id===2?"20 new N3 vocab cards + all reviews":"10 new cards + all reviews";
+ const ankiDeck=ph.id===1?(w<=2?"k5":"k4"):w<=12?"k3":"v3";
+ if(i===209){return {w,ph,tasks:[T("admin","Light flashcard review only (10 min)","Don't learn anything new today",10,[LK.deck("N3 grammar cards","g3","browse")]),T("mock","Sit JLPT N3","Arrive early. Vocab → Grammar/Reading → Listening.",140)]};}
+ tasks.push(T("anki","Anki",ankiNew,20,[LK.deck("Review due cards here",ankiDeck),LK.ext("AnkiWeb",U.ankiweb)]));
+ if(ph.id===1){
+  const wi=w-1;
+  if(dow<5){
+   const r=kRange(wi,dow);
+   if(wi<5){
+    const mr=MINNA_R[wi][dow];
+    if(i===0)tasks.push(T("mock",MINNA[wi][dow],"Takes about 2 hours: skip the other tasks today if needed.",120,[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio + answers",U.wb)]));
+    else tasks.push(T("grammar",MINNA[wi][dow],"Re-read the lesson, then write 3–5 sentences of your own",30,[LK.set("Grammar cards for these lessons",{minna:mr}),LK.ext("AOJ "+(wi<2?"N5":"N4")+" videos",wi<2?U.aojN5:U.aojN4),LK.lib("minna")]));
+   }else{
+    const W6=[[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio",U.wb)],[LK.ext("Answer keys",U.wb),LK.lib("notes")],[LK.lib("minna"),LK.deck("Browse N4 grammar","g4","browse")],[LK.deck("N4 grammar cards","g4"),LK.deck("N5 grammar cards","g5")],[LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio",U.wb)]];
+    tasks.push(T(dow===0?"mock":"grammar",MINNA[wi][dow],dow===0?"Takes about 2 hours":"Use your mistake log from Monday",dow===0?120:30,W6[dow]));
+   }
+   if(r)tasks.push(T("kanji","Kanji "+r[0]+"–"+r[1]+" (N5/N4 list)","Readings + 2 example words each",15,[LK.set("Study kanji "+r[0]+"–"+r[1],kSet(r)),LK.dyn("jisho",kSet(r))]));
+   tasks.push(T("listening","One N4 video: AOJ Language School, Nihongo no Mori or JapanesePod101","Commute time is fine",20,[LK.ext("AOJ Language School N4",U.aojN4),LK.ext("Nihongo no Mori N4",U.moriN4),LK.ext("JapanesePod101",U.jpod)]));
+   tasks.push(T("log","Write in your log","What you did and what confused you",5,[LK.lib("notes")]));
+  }else if(dow===5){
+   const ranges=[0,1,2,3,4].map(d=>kRange(wi,d)).filter(Boolean);
+   const mins=wi<5?MINNA_R[wi].filter(Boolean):[];
+   tasks.push(T("review","Weekly review: this week's lessons","Re-test yourself on every grammar point from Mon–Fri",45,mins.length?[LK.set("This week's grammar cards",{union:mins.map(m=>({minna:m}))}),LK.lib("minna")]:[LK.deck("N4 grammar cards","g4")]));
+   tasks.push(T("kanji","Kanji review: all of this week's kanji","Write each from memory",25,ranges.length?[LK.set("This week's kanji",{union:ranges.map(kSet)})]:[LK.deck("N4 kanji cards","k4")]));
+   tasks.push(T("mock",w===6?"Second look at the N4 mock: redo the questions you got wrong":"N4 practice set (one section, timed)","Mark it and log your mistakes",40,[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g)]));
+  }else{
+   tasks.push(T("fun","30 min of Japanese you enjoy","Anime with Japanese subtitles, a podcast, or NHK Easy News",30,FUN));
+   if(w===6)tasks.push(T("review","Checkpoint: compare your N4 mock score with the 60% target","Decide: start Phase 2 on time or early",10,[LK.lib("notes")]));
+  }
+ }else if(ph.id===2){
+  if(dow<5){
+   const d=dow+1;
+   if(w<=12){const b=w-6,n=(w-7)*5+dow;
+    tasks.push(T("grammar","Sou Matome N3 Grammar: week "+b+", day "+d,"Read the patterns, do the exercises, write 3 sentences",20,[LK.set("Today's N3 grammar cards",part("g3",n,30)),LK.dyn("yt",part("g3",n,30)),LK.lib("matome")]));
+    tasks.push(T("kanji","Sou Matome N3 Kanji: week "+b+", day "+d,"Readings + example words",15,[LK.set("Today's N3 kanji cards",part("k3",n,30)),LK.dyn("jisho",part("k3",n,30)),LK.lib("matome")]));
+    tasks.push(T("reading","One NHK Web Easy article","Read it twice, then look up 5 new words",15,[LK.ext("NHK Easy News",U.nhk)]));
+    tasks.push(T("listening","Nihongo no Mori N3 grammar video","Pause and repeat the example sentences",20,[LK.dyn("yt",part("g3",n,30)),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
+   }else if(w<=18){const b=w-12,n=(w-13)*5+dow;
+    tasks.push(T("vocab","Sou Matome N3 Vocabulary: week "+b+", day "+d,"Add words you don't know to Anki",20,[LK.set("Today's N3 words",part("v3",n,30)),LK.lib("matome")]));
+    tasks.push(T("reading","Sou Matome N3 Reading: week "+b+", day "+d,"Time yourself on each passage",15,[LK.lib("matome"),LK.ext("NHK Easy News",U.nhk)]));
+    const kb=(w-13)%6;
+    tasks.push(T("kanji","Kanji review from Sou Matome Kanji, week "+(kb+1),"Write 20 kanji from memory",15,[LK.set("Kanji from book week "+(kb+1),part("k3",kb,6))]));
+    tasks.push(T("listening","Nihongo con Teppei episode, or Nihongo no Mori N3","Listen once without stopping, then again",20,[LK.ext("Teppei podcast",U.teppei),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
+   }else{const n=(w-19)*5+dow;
+    tasks.push(T("listening","Sou Matome N3 Listening: next lesson ("+(n+1)+" of 20)","Do it, then re-listen with the script",25,[LK.lib("matome"),LK.ext("Official listening audio",U.wb)]));
+    tasks.push(T("grammar","Shin Kanzen Master N3 Grammar: next section (about 6 pages)","Mark anything that still feels shaky",20,[LK.set("Review N3 grammar cards",part("g3",n,20)),LK.lib("kanzen")]));
+    tasks.push(T("reading","NHK Web Easy article or a Tadoku level 2–3 reader","15 minutes, no dictionary on the first pass",15,[LK.ext("NHK Easy News",U.nhk),LK.ext("Tadoku readers",U.tadoku)]));
+   }
+   tasks.push(T("log","Write in your log","What you did and what confused you",5,[LK.lib("notes")]));
+  }else if(dow===5){
+   if(w===22){tasks.push(T("mock","First full N3 mock, timed (about 2 h 20 min)","Use the Official Practice Workbook or a mock book",140,[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)]));tasks.push(T("review","Mark the mock and start your mistake log","Write down each wrong answer and the reason",30,[LK.lib("notes")]));}
+   else if(w<=12){const n0=(w-7)*5;tasks.push(T("review","Sou Matome day 6 + the weekly review test (both books)","Check answers, then redo the ones you got wrong",60,[LK.set("This week's grammar + kanji",{union:[0,1,2,3,4].flatMap(k=>[part("g3",n0+k,30),part("k3",n0+k,30)])}),LK.lib("matome")]));tasks.push(T("mock","One timed N3 practice section","Rotate: vocab, grammar, reading, listening",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
+   else if(w<=18){const n0=(w-13)*5;tasks.push(T("review","Sou Matome day 6 + the weekly review test (both books)","Check answers, then redo the ones you got wrong",60,[LK.set("This week's N3 words",{union:[0,1,2,3,4].map(k=>part("v3",n0+k,30))}),LK.lib("matome")]));tasks.push(T("mock","One timed N3 practice section","Rotate: vocab, grammar, reading, listening",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
+   else{const n0=(w-19)*5;tasks.push(T("review","Week review: listening lessons + Shin Kanzen Master sections","Redo the questions you got wrong",60,[LK.set("This week's grammar review",{union:[0,1,2,3,4].map(k=>part("g3",n0+k,20))}),LK.lib("kanzen")]));tasks.push(T("mock","One timed N3 practice section","Pick your weakest section",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
+  }else{
+   tasks.push(T("fun","30 min of Japanese you enjoy","Try Japanese subtitles only",30,FUN));
+   if(w===22)tasks.push(T("review","Read your mistake log once","Circle the 3 patterns you miss most",15,[LK.lib("notes")]));
+  }
+ }else if(ph.id===3){
+  const m=w-23;
+  if(dow<5){
+   const s=SECTIONS[dow];
+   const SL=[[LK.ext("N3 vocab paper (PDF)",U.n3v),LK.deck("Due N3 vocab cards","v3")],[LK.ext("N3 grammar paper (PDF)",U.n3g),LK.deck("Due N3 grammar cards","g3")],[LK.ext("N3 reading paper (PDF)",U.n3r)],[LK.ext("N3 listening paper (PDF)",U.n3l),LK.ext("Audio + script",U.wb)],[LK.ext("All N3 papers + answers",U.wb),LK.lib("notes")]];
+   tasks.push(T(s[0],s[1],s[2],s[0]==="reading"?45:s[0]==="listening"?40:30,SL[dow]));
+   tasks.push(T("grammar","Grammar flashcards: N3 points from your mistake log","15 min",15,[LK.deck("N3 grammar cards","g3"),LK.deck("Search N3 grammar","g3","browse")]));
+   tasks.push(T("log","Update your mistake log","Every wrong answer + why",5,[LK.lib("notes")]));
+  }else if(dow===5){
+   const ML=[[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)],[LK.lib("matome"),LK.lib("kanzen")],[LK.ext("2009 sample questions",U.s09),LK.ext("Question examples (PDF)",U.n3m)],[LK.lib("mock")],[LK.ext("Workbook page",U.wb),LK.lib("workbook")],[LK.lib("mock")]];
+   tasks.push(T("mock","Full N3 mock #"+(m+1)+", timed: "+MOCKS[m],"Exam conditions: no phone, keep to the section times",140,ML[m]));
+   tasks.push(T("review","Mark the mock and record your 3 section scores","Each section needs at least 19/60, and 95/180 overall",20,[LK.lib("notes")]));
+  }else{tasks.push(T("review","Review this week's mistake log","Re-test yourself on the last 7 days of mistakes",30,[LK.lib("notes")]));tasks.push(T("fun","20 min of relaxed listening","A podcast or drama, just for fun",20,FUN));}
+ }else{
+  if(w===29){
+   const RL=[[LK.deck("N3 vocab cards","v3","browse"),LK.deck("N3 kanji cards","k3","browse")],[LK.deck("N3 grammar cards","g3","browse")],[LK.ext("N3 reading paper (PDF)",U.n3r)],[LK.ext("N3 listening paper (PDF)",U.n3l),LK.ext("Audio",U.wb)],[LK.deck("N3 grammar cards","g3","browse"),LK.lib("notes")]];
+   if(dow<5)tasks.push(T("review",["Mistake log: vocab and kanji","Mistake log: grammar","Reading: 2 long passages, timed","Listening: redo the hardest questions from your mocks","Grammar notes: read them all once"][dow],"Review only, nothing new",40,RL[dow]));
+   else if(dow===5)tasks.push(T("mock","Final full N3 mock, timed","Then mark it and note your last weak spots",160,[LK.ext("Workbook page",U.wb),LK.lib("workbook"),LK.lib("mock")]));
+   else tasks.push(T("fun","Rest day: 20 min of relaxed listening","",20,FUN));
+  }else{
+   if(dow<3)tasks.push(T("review",["Mistake log, part 1","Mistake log, part 2","Grammar notes, final read"][dow],"30 min, light",30,dow<2?[LK.lib("notes")]:[LK.deck("N3 grammar cards","g3","browse")]));
+   else if(dow===3)tasks.push(T("admin","Download your admit card and check the venue and route","Print it, and keep the soft copy too",20,[LK.ext("JLPT official site",U.jlpt)]));
+   else if(dow===4)tasks.push(T("listening","20 min of light listening","Keep your ear warm",20,[LK.ext("Teppei podcast",U.teppei)]));
+   else tasks.push(T("admin","Pack your bag and sleep early","Admit card, photo ID, HB pencils, eraser, analogue watch",15));
+  }
+ }
+ return {w,ph,tasks};
+}
+const DAYS=Array.from({length:TOTAL},(_,i)=>buildDay(i));
+
+/* ---------- state ---------- */
+let state={checks:{}};
+try{const raw=localStorage.getItem("n3planner.v1");if(raw){const p=JSON.parse(raw);if(p&&p.checks)state=p;}}catch(e){}
+let docRef=null,saving=false,dirty=false,saveTimer=null;
+const syncEl=document.getElementById("sync");
+function setSync(mode){syncEl.className="sync "+mode;syncEl.textContent={local:"Saved in this browser",cloud:"Saved to your account",saving:"Saving…",error:"Couldn't save. Will retry on next tick."}[mode];}
+function bits(i){const s=state.checks[keyOf(i)]||"";return DAYS[i].tasks.map((_,j)=>s[j]==="1");}
+function doneCount(i){return bits(i).filter(Boolean).length;}
+function isDone(i){return doneCount(i)===DAYS[i].tasks.length;}
+function toggle(i,j){const b=bits(i);b[j]=!b[j];const s=b.map(x=>x?"1":"0").join("");if(s.includes("1"))state.checks[keyOf(i)]=s;else delete state.checks[keyOf(i)];persist();}
+function persist(){
+ try{localStorage.setItem("n3planner.v1",JSON.stringify(state));}catch(e){}
+ if(!docRef)return;
+ dirty=true;setSync("saving");clearTimeout(saveTimer);saveTimer=setTimeout(flush,800);
+}
+async function flush(){
+ if(saving||!dirty||!docRef)return;
+ saving=true;dirty=false;
+ try{await docRef.set({checks:Object.assign({},state.checks),updatedAt:Date.now()});setSync("cloud");}
+ catch(e){setSync("error");}
+ saving=false;if(dirty)flush();
+}
+let DB=null,UID=null;
+async function connect(){
+ await connectProgress();
+ initSrsStore();
+ initLibrary();
+ initWish();
+}
+async function connectProgress(){
+ if(!window.claude||typeof window.claude.use!=="function"){setSync("local");return;}
+ try{
+  const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+  if(!db||!user)return setSync("local");
+  const uid=await user.id();
+  if(!uid)return setSync("local");
+  DB=db;UID=uid;
+  docRef=db.doc("data/users/"+uid+"/progress");
+  const snap=await docRef.get();
+  const remote=snap.exists&&snap.data()&&snap.data().checks?snap.data().checks:{};
+  const merged=Object.assign({},state.checks,remote);
+  const needsPush=Object.keys(state.checks).some(k=>!(k in remote));
+  state={checks:merged};
+  try{localStorage.setItem("n3planner.v1",JSON.stringify(state));}catch(e){}
+  setSync("cloud");render();
+  if(needsPush){dirty=true;flush();}
+ }catch(e){docRef=null;setSync("local");}
+}
+
+/* ---------- rendering ---------- */
+function el(tag,attrs,...kids){const n=document.createElement(tag);if(attrs)for(const k in attrs){if(k==="class")n.className=attrs[k];else if(k==="text")n.textContent=attrs[k];else if(k.startsWith("on"))n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k]);}for(const c of kids)if(c!=null)n.append(c);return n;}
+let sel=Math.min(Math.max(todayIdx(),0),TOTAL-1);
+let lastStamped=-1;
+
+function renderStats(){
+ const t=todayIdx();
+ document.getElementById("s-left").textContent=Math.max(0,209-t);
+ const tt=totals();
+ document.getElementById("s-done").textContent=tt.days;
+ document.getElementById("s-bar").style.width=(tt.days/TOTAL*100).toFixed(1)+"%";
+ let s=0,i=Math.min(t,TOTAL-1);if(i>=0&&!isDone(i))i--;
+ while(i>=0&&isDone(i)){s++;i--;}
+ document.getElementById("s-streak").textContent=s;
+ document.getElementById("s-ar").textContent=tt.ar;
+ const lo=10*(tt.ar-1)**2,hi=10*tt.ar**2;
+ document.getElementById("s-xp").style.width=(tt.ar>=60?100:(tt.xp-lo)/(hi-lo)*100).toFixed(1)+"%";
+ document.getElementById("s-xptext").textContent=tt.ar>=60?"Max rank reached":(tt.xp-lo)+" / "+(hi-lo)+" XP to AR "+(tt.ar+1);
+ document.getElementById("s-jade").textContent=tt.jade.toLocaleString("en-GB");
+ document.getElementById("w-bal").textContent=tt.jade.toLocaleString("en-GB");
+ document.getElementById("w-next").textContent=tt.jade>=COST?"Enough for "+Math.floor(tt.jade/COST)+" wish"+(Math.floor(tt.jade/COST)===1?"":"es")+".":(COST-tt.jade)+" ✦ more for your next wish.";
+}
+function cell(i,opts){
+ const n=DAYS[i].tasks.length,d=doneCount(i),t=todayIdx();
+ const b=el("button",{class:"cell"+(i===209?" exam":isDone(i)?" done":"")+(i===t?" today":"")+(opts&&opts.sel&&i===sel?" sel":""),type:"button","aria-label":fmtLong.format(dateOf(i))+": "+d+" of "+n+" tasks done",onclick:()=>{sel=i;location.hash="#today";render();window.scrollTo({top:0});}});
+ if(d>0&&!isDone(i)&&i!==209)b.append(el("span",{class:"fill",style:"height:"+(d/n*100)+"%"}));
+ b.append(el("span",{class:"n",text:isDone(i)&&i!==209?"済":String(dateOf(i).getUTCDate())}));
+ return b;
+}
+function renderToday(){
+ const i=sel,D=DAYS[i],t=todayIdx(),card=document.getElementById("daycard");
+ card.replaceChildren();
+ card.dataset.el=["wind","geo","electro","pyro"][D.ph.id-1];
+ const wasDone=isDone(i);
+ const head=el("div",{class:"dayhead"},
+  el("div",null,el("div",{class:"daymeta"},"DAY "+(i+1)+" / 210 · WEEK "+D.w+" · ",el("span",{class:"realm",text:REALMS[D.ph.id-1].toUpperCase()}),i===209?" · BOSS BATTLE":" · DAILY QUESTS"),
+   el("div",{class:"daydate",text:fmtLong.format(dateOf(i)).replace(/ \d{4}$/,"")}),
+   el("p",{class:"focus",text:"This week: "+WEEK_TITLES[D.w-1]})));
+ card.append(head);
+ if(t<0&&i===0)card.append(el("div",{class:"banner",text:"Your plan starts in "+(-t)+" day"+(t===-1?"":"s")+". Here's day 1, so you can see what's coming."}));
+ if(KEY[i])card.append(el("div",{class:"banner key",text:KEY[i]}));
+ const ul=el("ul",{class:"tasks"});
+ const b=bits(i);
+ D.tasks.forEach((tk,j)=>{
+  const id="t-"+i+"-"+j;
+  const cb=el("input",{type:"checkbox",id});cb.checked=b[j];
+  cb.addEventListener("change",()=>{const before=totals();toggle(i,j);lastStamped=isDone(i)?i:-1;render();lastStamped=-1;reward(before,totals(),false);});
+  const tg=TAGS[tk.tag];
+  const li=el("li",null,el("label",{class:"task"+(b[j]?" done":""),for:id},cb,
+   el("span",{class:"tag t-"+tk.tag},el("span",{class:"j",text:tg[0]}),tg[1]),
+   el("span",{class:"body"},el("div",{class:"tl",text:tk.t}),tk.d?el("div",{class:"td",text:tk.d}):null,
+    tk.links&&tk.links.length?el("div",{class:"links"},...tk.links.flatMap(L=>linkEls(L,i))):null),
+   el("span",{class:"min",text:tk.m+" min"})));
+  ul.append(li);
+ });
+ card.append(ul);
+ const total=D.tasks.reduce((a,x)=>a+x.m,0);
+ card.append(el("p",{class:"muted",style:"margin:12px 0 0;font-size:13px",text:"About "+total+" minutes in total."}));
+ if(wasDone&&i!==209){const st=el("div",{class:"stamp"+(lastStamped===i?" pop":""),"aria-label":"Day complete"},el("div",null,"済",el("small",{text:"DONE"})));card.append(st);}
+ const nav=el("div",{class:"daynav"},
+  el("button",{class:"btn",type:"button",onclick:()=>{sel=Math.max(0,sel-1);render();}},"← Previous day"),
+  el("button",{class:"btn",type:"button",onclick:()=>{sel=Math.min(TOTAL-1,sel+1);render();}},"Next day →"));
+ if(i!==Math.min(Math.max(t,0),TOTAL-1))nav.append(el("button",{class:"btn primary",type:"button",onclick:()=>{sel=Math.min(Math.max(todayIdx(),0),TOTAL-1);render();}},"Back to today"));
+ nav.children[0].disabled=i===0;nav.children[1].disabled=i===TOTAL-1;
+ card.append(nav);
+ document.getElementById("wk-title").textContent="Week "+D.w+" · "+fmtShort.format(dateOf((D.w-1)*7))+" – "+fmtShort.format(dateOf((D.w-1)*7+6))+" · "+WEEK_TITLES[D.w-1];
+ const mini=document.getElementById("wk-mini");mini.replaceChildren();
+ for(let k=(D.w-1)*7;k<D.w*7;k++)mini.append(cell(k,{sel:true}));
+ const tl=document.getElementById("ph-targets");tl.replaceChildren(...D.ph.targets.map(x=>el("li",{text:x})));
+}
+function renderPlan(){
+ const root=document.getElementById("plan");root.replaceChildren();
+ for(const p of PHASES){
+  const sec=el("div",{class:"phase"},
+   el("div",{class:"phase-h"},el("span",{class:"jp",text:p.jp}),el("h3",{style:"margin:0;font-size:18px",text:"Phase "+p.id+": "+p.name}),el("span",{class:"realm",style:"font-family:var(--f-fantasy);font-size:14px",text:REALMS[p.id-1]}),
+    el("span",{class:"muted",style:"font-size:13px",text:"Weeks "+p.from+"–"+p.to+" · "+fmtShort.format(dateOf((p.from-1)*7))+" – "+fmtShort.format(dateOf(p.to*7-1))})));
+  sec.append(el("div",{class:"week",style:"border:0;padding:0"},el("div"),el("div",{class:"dow"},...["M","T","W","T","F","S","S"].map(x=>el("span",{text:x})))));
+  for(let w=p.from;w<=p.to;w++){
+   const row=el("div",{class:"row"});
+   for(let k=(w-1)*7;k<w*7;k++)row.append(cell(k));
+   sec.append(el("div",{class:"week"},el("div",{class:"wl"},el("b",{text:"WEEK "+w+" · "+fmtShort.format(dateOf((w-1)*7)).toUpperCase()}),el("span",{text:WEEK_TITLES[w-1]})),row));
+  }
+  root.append(sec);
+ }
+}
+function render(){renderStats();renderToday();renderPlan();renderWish(false);}
+
+/* ---------- static views ---------- */
+const TESTS=[
+ ["N3","Vocabulary (文字・語彙)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N3V.pdf"],
+ ["N3","Grammar (文法)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf"],
+ ["N3","Reading (読解)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N3R.pdf"],
+ ["N3","Listening question booklet (聴解)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N3L.pdf"],
+ ["N3","Listening script","2012 sample questions","https://www.jlpt.jp/samples/sample2012/pdf/N3script.pdf"],
+ ["N3","Question examples, all sections","Short sample set","https://www.jlpt.jp/samples/pdf/N3-mondai.pdf"],
+ ["N4","Vocabulary (もじ・ごい)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N4V.pdf"],
+ ["N4","Grammar + reading (ぶんぽう・どっかい)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf"],
+ ["N5","Vocabulary (もじ・ごい)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N5V.pdf"],
+ ["N5","Grammar + reading (ぶんぽう・どっかい)","Official Practice Workbook 2018","https://www.jlpt.jp/samples/sample2018/pdf/N5G.pdf"]
+];
+const MAT=[
+ {h:"Anki decks to download",items:[
+  {n:"Kaishi 1.5k",jp:"N5–N4 core vocab",when:"Phase 1",p:"1,500 beginner words with audio. Download the .apkg from the Releases page and open it with Anki.",u:"https://github.com/donkuri/Kaishi/releases/"},
+  {n:"Open Anki JLPT decks",jp:"N5–N1 vocab by level",when:"Phase 2 · N3 deck",p:"Free vocabulary decks split by JLPT level. Use the N3 deck from week 7. On AnkiWeb, search for “Open Anki JLPT”.",u:"https://github.com/jamsinclair/open-anki-jlpt-decks"},
+  {n:"JLPT N5–N1 vocabulary decks",jp:"by level",when:"Alternative",p:"Another free set of vocab decks by JLPT level. Use it if the Open Anki decks don't suit you.",u:"https://github.com/coolmule0/JLPT-N5-N1-Japanese-Vocabulary-Anki"},
+  {n:"Tango N3 sentence deck",jp:"単語 N3 · Ankidrone Essentials",when:"Phase 2 (optional)",p:"N3 words with full example sentences and audio. It's big, so use it only if you finish the main N3 deck early.",u:"https://tatsumoto-ren.github.io/blog/ankidrone-essentials.html"}
+ ]},
+ {h:"Books to buy",items:[
+  {n:"Minna no Nihongo I & II",jp:"みんなの日本語 初級 I・II",when:"Phase 1 · weeks 1–6",p:"Probably the books you used at SNRC. Book I covers N5, Book II covers N4. Reuse your old copies if you still have them.",u:"https://www.amazon.in/s?k=Minna+no+Nihongo+Shokyu"},
+  {n:"Nihongo Sou Matome N3 (5 books)",jp:"日本語総まとめ N3",when:"Phase 2 · weeks 7–22",p:"Grammar, Kanji, Vocabulary, Reading, Listening. Short daily lessons that fit this plan. Buy Grammar + Kanji first, the rest by March.",u:"https://www.amazon.in/s?k=Nihongo+Soumatome+N3"},
+  {n:"Shin Kanzen Master N3 Grammar",jp:"新完全マスター文法 N3",when:"Phase 2 · weeks 19–22",p:"Deeper grammar practice with exam-style questions. Use it after Sou Matome Grammar.",u:"https://www.amazon.in/s?k=Shin+Kanzen+Master+N3+Grammar"},
+  {n:"JLPT Official Practice Workbook N3",jp:"日本語能力試験 公式問題集 N3",when:"Phase 3 · weeks 22–29",p:"Real past-style tests from the exam organisers. Use it for your Saturday mocks.",u:"https://www.amazon.in/s?k=JLPT+Official+Practice+Workbook+N3"}
+ ]},
+ {h:"Free apps and decks",items:[
+  {n:"Anki",jp:"単語 · every day",when:"All phases",p:"Spaced-repetition flashcards. 20 minutes every day, no skipping.",u:"https://apps.ankiweb.net/"},
+  {n:"Kaishi 1.5k deck",jp:"N5–N4 vocab",when:"Phase 1",p:"1,500 core beginner words with audio. Suspend cards you already know.",u:"https://github.com/donkuri/Kaishi"},
+  {n:"Bunpro",jp:"文法 SRS",when:"Phase 2 (optional)",p:"Grammar drills with spaced repetition, sorted by JLPT level.",u:"https://bunpro.jp/"},
+  {n:"JLPT Sensei: N3 grammar list",jp:"文法リスト",when:"Phase 2–3",p:"Quick explanations and examples for each N3 grammar point.",u:"https://jlptsensei.com/jlpt-n3-grammar-list/"},
+  {n:"Jisho",jp:"辞書",when:"All phases",p:"Free Japanese–English dictionary with kanji lookup.",u:"https://jisho.org/"}
+ ]},
+ {h:"Free listening and reading",items:[
+  {n:"Official JLPT sample tests",jp:"jlpt.jp",when:"Day 1, week 6, phase 3",p:"Free sample questions and audio for every level, from the official site.",u:"https://www.jlpt.jp/e/samples/forlearners.html"},
+  {n:"AOJ Language School: N4",jp:"YouTube · JLPT lessons",when:"Phase 1 · weeks 3–6",p:"JLPT lesson videos from the AOJ Language School channel. This link opens their N4 videos.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n4"},
+  {n:"AOJ Language School: N3",jp:"YouTube · JLPT lessons",when:"Phase 2 onwards",p:"The same channel's N3 videos. Use them from week 7 for grammar and listening.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n3"},
+  {n:"Nihongo no Mori",jp:"日本語の森 · YouTube",when:"Phases 1–2",p:"Grammar and JLPT-prep videos in Japanese, sorted by level.",u:"https://www.youtube.com/results?search_query=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E6%A3%AE+N3"},
+  {n:"Nihongo con Teppei",jp:"podcast",when:"Phase 2 onwards",p:"Short, slow podcast episodes all in Japanese. Good for commutes.",u:"https://www.youtube.com/results?search_query=Nihongo+con+Teppei+for+beginners"},
+  {n:"NHK News Web Easy",jp:"NHKやさしいことば",when:"Phase 2 onwards",p:"Daily news in simple Japanese with furigana and audio.",u:"https://www3.nhk.or.jp/news/easy/"},
+  {n:"Tadoku graded readers",jp:"多読",when:"Phase 2 onwards",p:"Free short stories, sorted by difficulty. Use levels 2–3.",u:"https://tadoku.org/japanese/en/"}
+ ]}
+];
+(function(){
+ const r=document.getElementById("materials");
+ const tb=el("tbody");
+ for(const t of TESTS)tb.append(el("tr",null,el("td",{class:"num",text:t[0]}),el("td",{text:t[1]}),el("td",{class:"muted",text:t[2]}),el("td",null,el("a",{href:t[3],target:"_blank",rel:"noopener",text:"PDF ↗"}))));
+ r.append(el("div",{class:"sect",style:"margin-top:16px"},el("h3",{style:"font-size:18px",text:"Official test papers (jlpt.jp)"}),
+  el("p",{class:"muted prose",style:"margin:0",text:"Question booklets from the free official practice workbook. The listening audio (MP3), answer keys and answer sheets for every level are on the workbook page."}),
+  el("div",{class:"tablewrap"},el("table",null,el("thead",null,el("tr",null,...["Level","Booklet","From","Link"].map(h=>el("th",{text:h})))),tb)),
+  el("div",{class:"modes"},
+   el("a",{class:"btn primary",style:"text-decoration:none;color:var(--surface)",href:"https://www.jlpt.jp/e/samples/sampleindex.html",target:"_blank",rel:"noopener"},"Workbook page: audio + answers ↗"),
+   el("a",{class:"btn",style:"text-decoration:none;color:var(--ink)",href:"https://www.jlpt.jp/e/samples/sample09.html",target:"_blank",rel:"noopener"},"2009 sample questions ↗"),
+   el("a",{class:"btn",style:"text-decoration:none;color:var(--ink)",href:"https://www.jlpt.jp/e/samples/forlearners.html",target:"_blank",rel:"noopener"},"All sample tests ↗")),
+  el("p",{class:"muted prose",style:"font-size:13px",text:"Tip: download the PDFs you use and add them to My library, so they're with your other materials."})));
+ for(const g of MAT){
+  const s=el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:g.h}));
+  const grid=el("div",{class:"grid2"});
+  for(const it of g.items)grid.append(el("div",{class:"item"},el("span",{class:"when",text:it.when}),el("h3",{style:"margin:0",text:it.n}),el("span",{class:"jp",text:it.jp}),el("p",{text:it.p}),el("a",{href:it.u,target:"_blank",rel:"noopener",text:"Open ↗"})));
+  s.append(grid);r.append(s);
+ }
+ r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"Anki settings that work"}),
+  el("ul",{class:"prose"},el("li",{text:"New cards a day: 30 in phase 1, 20 in phase 2, 10 in phases 3–4."}),el("li",{text:"Maximum reviews a day: 9999, so reviews never pile up."}),el("li",{text:"Do reviews first, new cards second."}))));
+})();
+(function(){
+ const r=document.getElementById("exam");
+ const tbl=(head,rows)=>el("div",{class:"tablewrap"},el("table",null,el("thead",null,el("tr",null,...head.map(h=>el("th",{text:h})))),el("tbody",null,...rows.map(row=>el("tr",null,...row.map((c,ix)=>el("td",{class:ix>0&&/^\d/.test(c)?"num":"",text:c})))))));
+ r.append(el("div",{class:"sect",style:"margin-top:12px"},el("h3",{style:"font-size:18px",text:"Key dates"}),
+  tbl(["Date","What"],[["Mon 7 Dec 2026","Day 1 of the plan"],["Early March 2027","Registration for the July exam usually opens. Check jlpt.jp or your exam centre for exact dates."],["Sun 4 July 2027","JLPT N3 (main target)"],["Sun 5 Dec 2027","JLPT N3 (backup date)"]])));
+ r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"N3 test format"}),
+  tbl(["Section","Japanese","Time"],[["Language knowledge: vocabulary","言語知識（文字・語彙）","30 min"],["Language knowledge: grammar + reading","言語知識（文法）・読解","70 min"],["Listening","聴解","40 min"]])));
+ r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"How it's scored"}),
+  tbl(["Scored section","Range","Minimum to pass"],[["Language knowledge (vocab + grammar)","0–60","19"],["Reading","0–60","19"],["Listening","0–60","19"],["Total","0–180","95"]]),
+  el("p",{class:"muted prose",text:"You must reach both the total and every section minimum. A great total with 18 in listening is still a fail, so never neglect listening."})));
+ const rules=el("ol",{class:"rules"},
+  el("li",{text:"Do Anki every day. It's the one thing you never skip, even on bad days."}),
+  el("li",{text:"If you miss a day, don't do two days at once. Do your Anki and carry on from today's plan."}),
+  el("li",{text:"Write every wrong answer and the reason in your mistake log. Re-read it on Sundays."}),
+  el("li",{text:"Do mocks under real conditions: timed, no phone, no pausing the audio."}),
+  el("li",{text:"Backup rule: if your mocks are still below about 100/180 at the end of May, sit the July exam as practice and aim for 5 December 2027. Repeat phase 3 from August to November."}));
+ r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"Rules for the plan"}),rules));
+})();
+
+/* ---------- flashcards ---------- */
+const SRS_KEY="n3planner.srs.v1",INTERVALS=[0,1,3,7,14,30,60],NEW_PER_SESSION=15;
+let srs={};try{const r=localStorage.getItem(SRS_KEY);if(r)srs=JSON.parse(r)||{};}catch(e){}
+let srsRef=null,srsSaving=false,srsDirty=false,srsTimer=null;
+let DECKS=[],curDeck=null,cardMode="study",queue=[],showing=false,downloadsNs=null,focusSet=null;
+const dayNum=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/DAY);};
+const deckById=id=>DECKS.find(d=>d.id===id);
+const deck=()=>deckById(curDeck)||DECKS[0];
+const sk=(d,i)=>d.id+":"+i;
+const parseKey=k=>{const p=k.lastIndexOf(":");return {d:deckById(k.slice(0,p)),i:+k.slice(p+1)};};
+function deckStats(d){const t=dayNum();let due=0,nw=0,known=0;d.cards.forEach((c,i)=>{const s=srs[sk(d,i)];if(!s)nw++;else{if(s[1]<=t)due++;if(s[0]>=3)known++;}});return{due,nw,known};}
+function buildQueue(){focusSet=null;const d=deck();if(!d){queue=[];return;}const t=dayNum(),due=[],nw=[];d.cards.forEach((c,i)=>{const s=srs[sk(d,i)];if(!s)nw.push(sk(d,i));else if(s[1]<=t)due.push(sk(d,i));});queue=due.concat(nw.slice(0,NEW_PER_SESSION));showing=false;}
+function concatKeys(ids){const out=[];for(const id of ids){const d=deckById(id);if(d)d.cards.forEach((c,i)=>out.push(sk(d,i)));}return out;}
+function resolveSet(s){
+ if(!s)return [];
+ if(s.union)return [...new Set(s.union.flatMap(resolveSet))];
+ if(s.minna){const g5=deckById("g5"),g4=deckById("g4");if(!g5||!g4)return [];const n5=g5.cards.length,n4=g4.cards.length;
+  const idx=L=>L<=25?Math.floor((L-1)*n5/25):n5+Math.floor((L-26)*n4/25);
+  return concatKeys(["g5","g4"]).slice(idx(s.minna[0]),idx(s.minna[1]+1));}
+ const all=concatKeys(s.decks||[]);
+ if(s.part!=null){const n=all.length;return all.slice(Math.floor(s.part*n/s.of),Math.floor((s.part+1)*n/s.of));}
+ return all.slice(s.from,s.to);
+}
+function openSet(spec,title,dayIdx){
+ const keys=resolveSet(spec);if(!keys.length)return;
+ focusSet={title,dayIdx,spec,total:keys.length};queue=keys.slice();showing=false;cardMode="study";
+ const first=parseKey(keys[0]).d;if(first)curDeck=first.id;
+ location.hash="#cards";renderCards();window.scrollTo({top:0});
+}
+function openDeck(id,mode){if(!deckById(id))return;curDeck=id;cardMode=mode||"study";buildQueue();location.hash="#cards";renderCards();window.scrollTo({top:0});}
+function backToDay(i){sel=i;location.hash="#today";render();window.scrollTo({top:0});}
+function saveSrs(){
+ try{localStorage.setItem(SRS_KEY,JSON.stringify(srs));}catch(e){}
+ if(!srsRef)return;srsDirty=true;clearTimeout(srsTimer);srsTimer=setTimeout(flushSrs,1200);
+}
+async function flushSrs(){if(srsSaving||!srsDirty||!srsRef)return;srsSaving=true;srsDirty=false;try{await srsRef.set({s:Object.assign({},srs),updatedAt:Date.now()});}catch(e){}srsSaving=false;if(srsDirty)flushSrs();}
+async function initSrsStore(){
+ if(DB&&UID){
+  srsRef=DB.doc("data/users/"+UID+"/srs");
+  try{const snap=await srsRef.get();const remote=snap.exists&&snap.data()&&snap.data().s?snap.data().s:{};
+   const push=Object.keys(srs).some(k=>!(k in remote));srs=Object.assign({},srs,remote);
+   try{localStorage.setItem(SRS_KEY,JSON.stringify(srs));}catch(e){}
+   if(push){srsDirty=true;flushSrs();}
+  }catch(e){}
+ }
+ try{downloadsNs=window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){downloadsNs=null;}
+ document.getElementById("export").hidden=!downloadsNs;
+ if(!focusSet)buildQueue();renderCards();
+}
+function rate(key,grade){
+ const before=totals();
+ const t=dayNum(),cur=srs[key]?srs[key][0]:0;
+ const box=grade==="again"?0:grade==="good"?Math.min(cur+1,6):Math.min(cur+2,6);
+ srs[key]=[box,t+INTERVALS[box]];
+ queue.shift();
+ if(grade==="again")queue.push(key);
+ showing=false;saveSrs();renderCards();renderStats();reward(before,totals(),true);
+}
+function renderDecks(){
+ const r=document.getElementById("deck-list");r.replaceChildren();
+ for(const d of DECKS){const s=deckStats(d);
+  r.append(el("button",{class:"deck",type:"button",role:"tab","aria-selected":String(d.id===curDeck&&!focusSet),onclick:()=>{curDeck=d.id;try{localStorage.setItem("n3planner.deck",d.id);}catch(e){}buildQueue();renderCards();}},
+   el("b",{text:d.name}),el("span",null,el("span",{class:s.due?"due":"",text:s.due+" due"})," · "+s.nw+" new · "+s.known+" known")));}
+}
+function cardFace(key,reveal){
+ const {d,i}=parseKey(key),c=d.cards[i],type=d.type;
+ const wrap=el("div",{class:"flash"});
+ const st=srs[key];
+ wrap.append(el("div",{class:"meta"},el("span",{text:d.name.toUpperCase()+" · #"+(i+1)}),el("span",{text:st?"BOX "+st[0]:"NEW"})));
+ wrap.append(el("div",{class:"front"+(type==="kanji"?" kanji":type==="vocab"?" word":""),lang:"ja",text:c[0]}));
+ if(!reveal){
+  wrap.append(el("p",{class:"muted",style:"margin:0;font-size:14px",text:type==="kanji"?"Say the meaning and readings, then check.":type==="vocab"?"Say the reading and meaning, then check.":"What does it mean? Make a sentence, then check."}));
+  wrap.append(el("div",{class:"rate"},el("button",{class:"btn primary",type:"button",onclick:()=>{showing=true;renderCards();}},"Show answer ",el("span",{class:"kbd",style:"color:inherit;border-color:currentColor",text:"Space"}))));
+ }else{
+  const back=el("div",{class:"back"});
+  if(type==="vocab")back.append(el("div",{class:"ex",lang:"ja",style:"font-size:20px",text:c[1]}),el("div",{class:"mean",text:c[2]}));
+  else back.append(el("div",{class:"mean",text:c[1]}));
+  if(type==="kanji")back.append(el("dl",{class:"rd"},el("dt",{text:"On"}),el("dd",{lang:"ja",text:c[2]}),el("dt",{text:"Kun"}),el("dd",{lang:"ja",text:c[3]})));
+  if(type==="grammar")back.append(el("div",{class:"ex",lang:"ja",text:c[2]}),el("div",{class:"exen",text:c[3]}));
+  wrap.append(back);
+  const cur=st?st[0]:0,nextG=INTERVALS[Math.min(cur+1,6)],nextE=INTERVALS[Math.min(cur+2,6)];
+  const lbl=n=>n===1?"tomorrow":"in "+n+" days";
+  wrap.append(el("div",{class:"rate"},
+   el("button",{class:"btn again",type:"button",onclick:()=>rate(key,"again")},"Again ",el("span",{class:"kbd",text:"1"}),el("small",{text:"see it again today"})),
+   el("button",{class:"btn",type:"button",onclick:()=>rate(key,"good")},"Good ",el("span",{class:"kbd",text:"2"}),el("small",{text:lbl(nextG)})),
+   el("button",{class:"btn",type:"button",onclick:()=>rate(key,"easy")},"Easy ",el("span",{class:"kbd",text:"3"}),el("small",{text:lbl(nextE)}))));
+ }
+ return wrap;
+}
+function renderCards(){
+ if(!DECKS.length){document.getElementById("study").replaceChildren(el("p",{class:"muted",text:"Loading cards…"}));return;}
+ renderDecks();
+ const d=deck();
+ document.getElementById("mode-study").setAttribute("aria-pressed",String(cardMode==="study"));
+ document.getElementById("mode-browse").setAttribute("aria-pressed",String(cardMode==="browse"));
+ document.getElementById("study").hidden=cardMode!=="study";
+ document.getElementById("browse").hidden=cardMode!=="browse";
+ const st=document.getElementById("study");st.replaceChildren();
+ if(cardMode!=="study"){renderBrowse();return;}
+ if(focusSet){
+  const f=focusSet;
+  st.append(el("div",{class:"setbar"},el("span",null,el("b",{text:"Day "+(f.dayIdx+1)+": "}),f.title+" · "+(queue.length?queue.length+" of "+f.total+" left":"finished")),
+   el("button",{class:"btn",type:"button",onclick:()=>backToDay(f.dayIdx)},"← Back to day "+(f.dayIdx+1))));
+ }
+ if(queue.length){
+  if(!focusSet)st.append(el("p",{class:"muted",style:"margin:16px 0 0;font-size:13px",text:queue.length+" card"+(queue.length===1?"":"s")+" left in this session"}));
+  st.append(cardFace(queue[0],showing));
+ }else if(focusSet){
+  const f=focusSet;
+  st.append(el("div",{class:"flash",style:"justify-content:center"},el("div",{class:"front",text:"できた！"}),el("p",{style:"margin:0",text:"You've been through all "+f.total+" cards in this set."}),
+   el("div",{class:"rate"},el("button",{class:"btn primary",type:"button",onclick:()=>backToDay(f.dayIdx)},"Back to day "+(f.dayIdx+1)),el("button",{class:"btn",type:"button",onclick:()=>openSet(f.spec,f.title,f.dayIdx)},"Go through them again"))));
+ }else{const s=deckStats(d);
+  const box=el("div",{class:"flash",style:"justify-content:center"},el("div",{class:"front",text:"お疲れさま"}),el("p",{style:"margin:0",text:"You've finished the "+d.name+" cards due today."}),el("p",{class:"muted",style:"margin:0;font-size:14px",text:s.known+" of "+d.cards.length+" cards known · "+s.nw+" not started yet"}));
+  if(s.nw>0)box.append(el("div",{class:"rate"},el("button",{class:"btn primary",type:"button",onclick:()=>{buildQueue();renderCards();}},"Learn "+Math.min(NEW_PER_SESSION,s.nw)+" more new cards")));
+  st.append(box);}
+}
+function renderBrowse(){
+ const d=deck(),q=document.getElementById("q").value.trim().toLowerCase(),t=dayNum();
+ const type=d.type;
+ const head=type==="kanji"?["#","Kanji","Meaning","On","Kun","Status"]:type==="vocab"?["#","Word","Reading","Meaning","Status"]:["#","Pattern","Meaning","Example","Status"];
+ const tb=el("tbody");
+ d.cards.forEach((c,i)=>{
+  if(q&&!c.join(" ").toLowerCase().includes(q))return;
+  const s=srs[sk(d,i)];
+  const status=!s?"New":s[1]<=t?"Due":"Box "+s[0];
+  const cells=type==="grammar"?[String(i+1),c[0],c[1],c[2]+" "+c[3],status]:[String(i+1),...c,status];
+  tb.append(el("tr",null,...cells.map((x,ix)=>el("td",{class:ix===0?"num":ix===cells.length-1?"box":"",style:ix===1&&type!=="grammar"?"font-size:20px;font-family:var(--f-display)":"",text:x}))));
+ });
+ if(!tb.children.length)tb.append(el("tr",null,el("td",{colspan:String(head.length),class:"muted",text:"No cards match that search."})));
+ document.getElementById("browse-table").replaceChildren(el("thead",null,el("tr",null,...head.map(h=>el("th",{text:h})))),tb);
+}
+document.getElementById("mode-study").addEventListener("click",()=>{cardMode="study";if(focusSet&&!queue.length)buildQueue();renderCards();});
+document.getElementById("mode-browse").addEventListener("click",()=>{cardMode="browse";renderCards();});
+document.getElementById("q").addEventListener("input",()=>renderBrowse());
+document.getElementById("export").addEventListener("click",async()=>{
+ const d=deck();if(!downloadsNs)return;
+ const clean=s=>String(s).replace(/[\t\n]/g," ");
+ const rows=d.cards.map(c=>d.type==="kanji"?clean(c[0])+"\t"+clean(c[1])+"<br>On: "+clean(c[2])+"<br>Kun: "+clean(c[3]):d.type==="vocab"?clean(c[0])+"\t"+clean(c[1])+"<br>"+clean(c[2]):clean(c[0])+"\t"+clean(c[1])+"<br>"+clean(c[2])+"<br>"+clean(c[3]));
+ try{await downloadsNs.save({filename:"JLPT "+d.name+" (Anki import).txt",data:"#separator:tab\n#html:true\n"+rows.join("\n")+"\n"});}catch(e){}
+});
+document.addEventListener("keydown",e=>{
+ if(location.hash!=="#cards"||cardMode!=="study"||!queue.length)return;
+ if(e.target&&/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)&&e.key!=="1"&&e.key!=="2"&&e.key!=="3")return;
+ if(!showing&&(e.key===" "||e.key==="Enter")){e.preventDefault();showing=true;renderCards();}
+ else if(showing&&["1","2","3"].includes(e.key)){rate(queue[0],{"1":"again","2":"good","3":"easy"}[e.key]);}
+});
+Promise.all([fetch("decks.json").then(r=>r.json()),fetch("decks-n3.json").then(r=>r.json()).catch(()=>({decks:[]}))])
+ .then(([a,b])=>{const order=["g5","g4","g3","k5","k4","k3","v3"];DECKS=(a.decks||[]).concat(b.decks||[]).sort((x,y)=>order.indexOf(x.id)-order.indexOf(y.id));
+  let saved=null;try{saved=localStorage.getItem("n3planner.deck");}catch(e){}curDeck=DECKS.some(d=>d.id===saved)?saved:DECKS[0].id;
+  if(!focusSet)buildQueue();renderCards();render();})
+ .catch(()=>{document.getElementById("study").replaceChildren(el("p",{class:"muted",text:"The cards couldn't load. Reload the page to try again."}));});
+
+/* ---------- task links ---------- */
+const LIBRE={minna:/minna|みんな/i,matome:/matome|総まとめ/i,kanzen:/kanzen|完全/i,workbook:/workbook|問題集|official/i,mock:/mock|模試|practice|問題集/i,notes:/note|log|mistake|ノート|メモ/i};
+const LIBNAME={minna:"Minna no Nihongo",matome:"Sou Matome book",kanzen:"Shin Kanzen Master",workbook:"Official Practice Workbook",mock:"mock test book",notes:"notes / mistake log"};
+function linkEls(L,dayIdx){
+ const ext=(label,href)=>el("a",{class:"chip",href,target:"_blank",rel:"noopener"},label+" ↗");
+ if(L.u)return [ext(L.l,L.u)];
+ if(L.set)return [el("button",{class:"chip study",type:"button",onclick:e=>{e.preventDefault();e.stopPropagation();openSet(L.set,L.l,dayIdx);}},"▶ "+L.l)];
+ if(L.deck)return [el("button",{class:"chip study",type:"button",onclick:e=>{e.preventDefault();e.stopPropagation();openDeck(L.deck,L.mode);}},"▶ "+L.l)];
+ if(L.lib){const f=(lib.files||[]).find(x=>LIBRE[L.lib].test(x.name||""));
+  return [f?ext("Your "+LIBNAME[L.lib],"/_blob/"+encodeURIComponent(f.id)):el("a",{class:"chip faint",href:"#library"},"+ Add your "+LIBNAME[L.lib])];}
+ if(L.dyn){
+  const keys=DECKS.length?resolveSet(L.set):[];
+  if(!keys.length)return [];
+  if(L.dyn==="jisho"){const chars=keys.map(k=>{const p=parseKey(k);return p.d?p.d.cards[p.i][0]:"";}).join("");
+   return [ext("Stroke order on Jisho","https://jisho.org/search/"+encodeURIComponent(chars+" #kanji"))];}
+  if(L.dyn==="yt"){return keys.slice(0,2).map(k=>{const p=parseKey(k);const pat=(p.d.cards[p.i][0]||"").replace(/〜/g,"").split(/[（(／・ ]/)[0];
+   return ext("Video: "+pat,"https://www.youtube.com/results?search_query="+encodeURIComponent("日本語の森 "+pat));});}
+ }
+ return [];
+}
+
+/* ---------- library ---------- */
+let lib={files:[]},libRef=null,assetsNs=null,libReady=false,pendingDelete=null;
+const libStatus=t=>{document.getElementById("lib-status").textContent=t;};
+async function initLibrary(){
+ if(!DB||!UID){libReady=true;document.getElementById("lib-upload").hidden=true;renderLib("My library works only on the Claude version of this site. Here, keep your PDFs in a folder on your device.");return;}
+ libRef=DB.doc("data/users/"+UID+"/library");
+ try{const s=await libRef.get();const d=s.exists?s.data():null;if(d&&Array.isArray(d.files))lib={files:d.files.slice()};}catch(e){}
+ try{assetsNs=await window.claude.use("assets");}catch(e){assetsNs=null;}
+ document.getElementById("lib-upload").hidden=!assetsNs;
+ libReady=true;
+ if(!assetsNs&&!lib.files.length){renderLib("Adding files needs edit access to this page, and this view doesn't have it.");return;}
+ renderLib();
+}
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function kindOf(t){return /pdf/.test(t)?"PDF":/^image\//.test(t)?"Image":"Text";}
+async function saveLib(){if(libRef)await libRef.set({files:lib.files,updatedAt:Date.now()});}
+function renderLib(msg){
+ if(libReady&&typeof renderToday==="function")try{renderToday();}catch(e){}
+ const r=document.getElementById("lib-list");r.replaceChildren();
+ if(!libReady){r.append(el("div",{class:"empty",text:"Loading your library…"}));return;}
+ if(msg){r.append(el("div",{class:"empty",text:msg}));return;}
+ if(!lib.files.length){r.append(el("div",{class:"empty",text:"No files yet. Add the PDFs of books you own (Minna no Nihongo, Sou Matome, Shin Kanzen Master), the official test papers you've downloaded from jlpt.jp, or photos of your SNRC notes."}));return;}
+ for(const f of lib.files){
+  const acts=el("div",{class:"acts"},el("a",{class:"btn",href:"/_blob/"+encodeURIComponent(f.id),target:"_blank",rel:"noopener"},"Open ↗"));
+  if(assetsNs){
+   if(pendingDelete===f.id){
+    acts.append(el("button",{class:"btn danger",type:"button",onclick:()=>removeFile(f.id)},"Remove for good"),el("button",{class:"btn",type:"button",onclick:()=>{pendingDelete=null;renderLib();}},"Keep it"));
+   }else acts.append(el("button",{class:"btn",type:"button",onclick:()=>{pendingDelete=f.id;renderLib();}},"Remove"));
+  }
+  r.append(el("div",{class:"file"},el("span",{class:"ft",text:kindOf(f.type||"")}),el("span",{class:"fn",text:f.name}),
+   el("span",{class:"muted",style:"font-size:13px",text:fmtSize(f.size||0)+" · added "+new Date(f.added).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}),acts));
+ }
+}
+async function removeFile(id){
+ pendingDelete=null;
+ try{await assetsNs.delete(id);}catch(e){if(!(e&&e.code==="not_found")){libStatus("Couldn't remove that file. Try again.");renderLib();return;}}
+ lib.files=lib.files.filter(f=>f.id!==id);
+ try{await saveLib();libStatus("File removed.");}catch(e){libStatus("Removed, but the list couldn't be saved. Reload to check.");}
+ renderLib();
+}
+document.getElementById("lib-file").addEventListener("change",async e=>{
+ const files=Array.from(e.target.files||[]);e.target.value="";
+ if(!assetsNs||!files.length)return;
+ let ok=0;
+ for(const file of files){
+  if(file.size>20*1048576){libStatus(file.name+" is over 20 MB, so it was skipped.");continue;}
+  libStatus("Uploading "+file.name+"…");
+  try{const res=await assetsNs.upload(file);
+   lib.files.unshift({id:res.id,name:file.name,size:res.sizeBytes||file.size,type:res.contentType||file.type,added:Date.now()});
+   await saveLib();ok++;renderLib();
+  }catch(err){const c=err&&err.code;libStatus(c==="unsupported_type"?file.name+" isn't a supported file type. Use PDF, images or text.":c==="quota_exceeded"?"Storage is full. Remove a file first.":"Couldn't upload "+file.name+". Try again.");}
+ }
+ if(ok)libStatus(ok+" file"+(ok===1?"":"s")+" added.");
+});
+
+/* ---------- rewards ---------- */
+const REALMS=["Windward Plains","Stonegate Peaks","Thunder Isles","Summit of Trials"];
+function totals(){
+ let tasks=0,mins=0,days=0;
+ for(let i=0;i<TOTAL;i++){const b=bits(i);let all=b.length>0;b.forEach((x,j)=>{if(x){tasks++;mins+=DAYS[i].tasks[j].m;}else all=false;});if(all)days++;}
+ let learned=0;for(const k in srs){if(srs[k]&&srs[k][0]>=1)learned++;}
+ const xp=mins+days*50+learned*5;
+ const ar=Math.min(60,Math.floor(Math.sqrt(xp/10))+1);
+ const earned=tasks*10+days*60+learned*2;
+ return {tasks,days,learned,xp,ar,earned,jade:Math.max(0,earned-(wish.spent||0))};
+}
+let toastTimer=null;
+function toast(parts){
+ if(mascotSay(parts.map(p=>typeof p==="string"?p:p.textContent).join("").replace(/^✦ /,""),true))return;
+ const old=document.querySelector(".toast");if(old)old.remove();
+ const t=el("div",{class:"toast",role:"status"},...parts);document.body.append(t);
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),2800);
+}
+function reward(b,a,quiet){
+ const msgs=[];
+ if(a.ar>b.ar)msgs.push("Adventure Rank up! You're now AR "+a.ar);
+ if(!quiet){if(a.days>b.days)msgs.push("All of today's quests cleared! すごい！ +60 Star Jade");else if(a.tasks>b.tasks)msgs.push(CHEERS[Math.floor(Math.random()*CHEERS.length)]);}
+ if(msgs.length)toast([el("b",{text:"✦ "}),msgs.join(" · ")]);
+}
+
+/* ---------- wishes ---------- */
+const WISH_KEY="n3planner.wish.v1",COST=160;
+let wish={spent:0,total:0,pity4:0,pity5:0,pulls:{}};
+try{const r=localStorage.getItem(WISH_KEY);if(r){const p=JSON.parse(r);if(p&&typeof p.spent==="number")wish=Object.assign(wish,p);}}catch(e){}
+let wishRef=null,wishChain=Promise.resolve(),collFilter=0,lastPulls=[];
+function saveWish(){
+ try{localStorage.setItem(WISH_KEY,JSON.stringify(wish));}catch(e){}
+ if(!wishRef)return;
+ const body=JSON.parse(JSON.stringify(wish));body.updatedAt=Date.now();
+ wishChain=wishChain.then(()=>wishRef.set(body)).catch(()=>{});
+}
+async function initWish(){
+ if(DB&&UID){
+  wishRef=DB.doc("data/users/"+UID+"/wishes");
+  try{const s=await wishRef.get();const d=s.exists?s.data():null;
+   if(d&&typeof d.total==="number"&&d.total>=wish.total){
+    wish={spent:d.spent||0,total:d.total||0,pity4:d.pity4||0,pity5:d.pity5||0,pulls:Object.assign({},d.pulls||{})};
+    try{localStorage.setItem(WISH_KEY,JSON.stringify(wish));}catch(e){}
+   }else if(wish.total>0)saveWish();
+  }catch(e){}
+ }
+ renderStats();renderWish(false);
+}
+function pool(r){return r===5?concatKeys(["g3"]):r===4?concatKeys(["k3","g4"]):concatKeys(["v3","k4","k5","g5"]);}
+const rarityOf=key=>{const id=key.slice(0,key.lastIndexOf(":"));return id==="g3"?5:(id==="k3"||id==="g4")?4:3;};
+function pullOne(){
+ wish.pity4++;wish.pity5++;
+ const x=Math.random();let r=3;
+ if(wish.pity5>=40||x<0.03){r=5;wish.pity5=0;wish.pity4=0;}
+ else if(wish.pity4>=10||x<0.16){r=4;wish.pity4=0;}
+ const p=pool(r),key=p[Math.floor(Math.random()*p.length)];
+ const isNew=!wish.pulls[key];
+ wish.pulls[key]=(wish.pulls[key]||0)+1;wish.total++;
+ return {key,r,isNew};
+}
+function doWish(n){
+ const msg=document.getElementById("w-msg");
+ if(!DECKS.length){msg.textContent="The cards are still loading. Try again in a moment.";return;}
+ const bal=totals().jade;
+ if(bal<COST*n){msg.textContent="You need "+(COST*n-bal).toLocaleString("en-GB")+" more Star Jade. Tick off today's quests to earn some.";return;}
+ wish.spent+=COST*n;lastPulls=[];
+ for(let k=0;k<n;k++)lastPulls.push(pullOne());
+ lastPulls.sort((a,b)=>b.r-a.r);
+ msg.textContent="";saveWish();renderStats();renderWish(true);
+ const best=lastPulls[0].r;
+ toast([el("b",{text:"★".repeat(best)+" "}),best===5?"A 5★ grammar card!":best===4?"A 4★ card!":"New cards added to your collection"]);
+}
+function pullTile(key,r,extra){
+ const p=parseKey(key);if(!p.d)return el("div");
+ const c=p.d.cards[p.i],mean=p.d.type==="vocab"?c[1]+" · "+c[2]:c[1];
+ return el("div",{class:"pull r"+r,title:mean},el("span",{class:"stars","aria-label":r+" stars",text:"★".repeat(r)}),el("span",{class:"g",lang:"ja",text:c[0]}),el("span",{class:"m",text:mean}),extra||null);
+}
+function renderWish(fresh){
+ const res=document.getElementById("w-results");
+ if(fresh||!res.children.length){
+  res.className="pulls"+(fresh?" fresh":"");
+  res.replaceChildren(...lastPulls.map((p,ix)=>{const t=pullTile(p.key,p.r,el("span",{class:"new",text:p.isNew?"NEW":"×"+wish.pulls[p.key]}));t.style.animationDelay=(ix*70)+"ms";return t;}));
+ }
+ if(!DECKS.length){document.getElementById("w-count").textContent="Loading cards…";return;}
+ const keys=Object.keys(wish.pulls).filter(k=>parseKey(k).d);
+ const all=pool(5).length+pool(4).length+pool(3).length;
+ document.getElementById("w-count").textContent=keys.length+" of "+all.toLocaleString("en-GB")+" cards collected · "+wish.total+" wish"+(wish.total===1?"":"es")+" made";
+ const shown=keys.map(k=>({k,r:rarityOf(k)})).filter(x=>!collFilter||x.r===collFilter).sort((a,b)=>b.r-a.r);
+ document.getElementById("w-coll").replaceChildren(...(shown.length?shown.map(x=>pullTile(x.k,x.r,wish.pulls[x.k]>1?el("span",{class:"new",text:"×"+wish.pulls[x.k]}):null))
+  :[el("div",{class:"empty",text:keys.length?"No cards of that rarity yet.":"No cards yet. Earn Star Jade by finishing your daily quests, then make your first wish."})]));
+ document.querySelectorAll("[data-rf]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.rf===collFilter)));
+}
+document.getElementById("w1").addEventListener("click",()=>doWish(1));
+document.getElementById("w10").addEventListener("click",()=>doWish(10));
+document.querySelectorAll("[data-rf]").forEach(b=>b.addEventListener("click",()=>{collFilter=+b.dataset.rf;renderWish(false);}));
+
+/* ---------- mascot ---------- */
+const M_LINES=[
+ "Every kanji you learn is a little star in your sky ✧",
+ "少しずつ: little by little. That's how every mountain gets climbed.",
+ "Mistakes are just XP in disguise!",
+ "頑張って、"+PLAYER+"！ I believe in you.",
+ "Ten minutes now beats an hour someday.",
+ "Your July self is already cheering for you!",
+ "Say today's grammar out loud. I'm listening~",
+ "継続は力なり: keep going, and it becomes strength.",
+ "N3 is a boss you can absolutely beat.",
+ "Drink some water, stretch, then just one more card?",
+ "Tired? Just do the Anki quest today. Showing up is what counts.",
+ "Remember your SNRC classes? It's all still in there. We're just waking it up!",
+ "A wish is waiting for you once today's quests are done ✦",
+ "Read one NHK Easy article with me? Just one!",
+ "You don't have to be perfect, just consistent ✧"
+];
+const CHEERS=["Nice! +10 Star Jade ✦","やった！ +10 Star Jade ✦","One more down! +10 Star Jade ✦","いいね！ +10 Star Jade ✦","Keep it up! +10 Star Jade ✦"];
+let mHidden=false;try{mHidden=localStorage.getItem("n3planner.mascot")==="hidden";}catch(e){}
+let mTimer=null,mLast="";
+const mRoot=document.getElementById("mascot"),mBubble=document.getElementById("m-bubble"),mText=document.getElementById("m-text"),mBody=document.getElementById("m-body");
+function applyMascot(){
+ mRoot.classList.toggle("mini",mHidden);
+ mBody.setAttribute("aria-label",mHidden?"Bring Mochi back":"Mochi, your study buddy. Tap for encouragement");
+ if(mHidden)mBubble.hidden=true;
+}
+function mascotSay(text,cheer){
+ if(mHidden)return false;
+ mText.textContent=text;mLast=text;mBubble.hidden=false;
+ mBody.classList.remove("cheer");void mBody.offsetWidth;if(cheer)mBody.classList.add("cheer");
+ clearTimeout(mTimer);mTimer=setTimeout(()=>{mBubble.hidden=true;},7000);
+ return true;
+}
+function streakNow(){const t=todayIdx();let s=0,i=Math.min(t,TOTAL-1);if(i>=0&&!isDone(i))i--;while(i>=0&&isDone(i)){s++;i--;}return s;}
+function contextLine(){
+ const t=todayIdx();
+ if(t<0)return "Your adventure starts in "+(-t)+" day"+(t===-1?"":"s")+"! Take a peek at Day 1 so you know what's coming ✧";
+ if(t>209)return "You finished the whole adventure, "+PLAYER+". I'm so proud of you! お疲れさま ✧";
+ if(t===209)return "Boss battle day! Breathe, read every question carefully, and trust your training. 頑張って！";
+ const n=DAYS[t].tasks.length,d=doneCount(t),h=new Date().getHours();
+ if(d===n)return "Today's quests are all cleared! すごい！ You've earned a wish ✦";
+ if(d>0)return d+" of "+n+" quests done today. Keep going, you're on a roll!";
+ return h<12?"おはよう、"+PLAYER+"！ Today's quests are ready. Start with 20 minutes of Anki?":h<18?"こんにちは、"+PLAYER+"！ Even one quest today keeps your streak alive.":"こんばんは、"+PLAYER+"！ There's still time for a quest or two. Just the Anki one counts!";
+}
+function randomLine(){
+ const tt=totals(),t=todayIdx(),left=209-t,st=streakNow();
+ const dyn=[tt.learned>0?"You've learned "+tt.learned+" flashcards so far. That's real progress!":null,tt.ar>1?"AR "+tt.ar+" already! Look how far you've come.":null,
+  t>=0&&left>0?left+" days until the boss battle. You've got this!":null,st>=2?st+"-day streak! Don't break the chain~":null].filter(Boolean);
+ const pool=M_LINES.concat(dyn,dyn).filter(x=>x!==mLast);
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+mBody.addEventListener("click",()=>{
+ if(mHidden){mHidden=false;try{localStorage.setItem("n3planner.mascot","shown");}catch(e){}applyMascot();mascotSay("I'm back! "+contextLine(),true);return;}
+ mascotSay(mBubble.hidden?contextLine():randomLine(),true);
+});
+document.getElementById("m-more").addEventListener("click",()=>mascotSay(randomLine(),true));
+document.getElementById("m-hide").addEventListener("click",()=>{mHidden=true;try{localStorage.setItem("n3planner.mascot","hidden");}catch(e){}applyMascot();});
+applyMascot();
+setTimeout(()=>mascotSay(contextLine(),false),1200);
+
+/* ---------- routing ---------- */
+const VIEWS=["today","plan","cards","wish","materials","library","exam"];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"today";
+ for(const x of VIEWS)document.getElementById("v-"+x).hidden=x!==v;
+ document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+}
+window.addEventListener("hashchange",route);
+
+route();render();renderLib();connect();
+})();
+</script>
+
+</body>
+</html>
