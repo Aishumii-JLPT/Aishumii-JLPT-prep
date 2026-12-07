@@ -282,9 +282,9 @@ h2{font-family:var(--f-fantasy);font-style:italic;font-weight:700;font-size:28px
   <div class="wrap">
     <div class="hero-row">
       <div>
-        <div class="kicker">✧ Adventure log · JLPT N3 · July 2027 ✧</div>
+        <div class="kicker">✧ Adventure log · JLPT N3 · December 2027 ✧</div>
         <h1>N3 Study Planner <span class="jp">冒険</span></h1>
-        <p class="sub">Clear your daily quests to earn Star Jade, then spend it on wishes for rare kanji and grammar cards. The final boss is JLPT N3 on Sunday 4 July 2027.</p>
+        <p class="sub">Clear your daily quests to earn Star Jade, then spend it on wishes for rare kanji and grammar cards. The final boss is JLPT N3 on Sunday 5 December 2027. The adventure starts on Monday 4 January.</p>
         <div class="player">✧ Player <b>aishumii</b></div>
       </div>
       <div class="stats" aria-live="polite">
@@ -295,7 +295,7 @@ h2{font-family:var(--f-fantasy);font-style:italic;font-weight:700;font-size:28px
       </div>
     </div>
     <div class="bar" aria-hidden="true"><i id="s-bar"></i></div>
-    <div class="barlbl"><span id="s-done">0</span> / 210 days cleared</div>
+    <div class="barlbl"><span id="s-done">0</span> / 336 days cleared</div>
   </div>
 </header>
 
@@ -443,7 +443,7 @@ h2{font-family:var(--f-fantasy);font-style:italic;font-weight:700;font-size:28px
 (function(){
 "use strict";
 const PLAYER="aishumii";
-const DAY=864e5, START=Date.UTC(2026,11,7), TOTAL=210;
+const DAY=864e5, START=Date.UTC(2027,0,4), TOTAL=336;
 const dateOf=i=>new Date(START+i*DAY);
 const keyOf=i=>dateOf(i).toISOString().slice(0,10);
 const fmtLong=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
@@ -451,29 +451,29 @@ const fmtShort=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",time
 function todayIdx(){const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-START)/DAY);}
 
 /* ---------- plan data ---------- */
+const EXAM=TOTAL-1;
 const PHASES=[
- {id:1,jp:"復習",name:"Rebuild N5 & N4",from:1,to:6,targets:["Finish Minna no Nihongo L1–50 again","About 1,500 words (Kaishi 1.5k deck)","About 300 kanji (N5 + N4)","Week 6 checkpoint: at least 60% on an N4 mock"]},
- {id:2,jp:"学習",name:"N3 content",from:7,to:22,targets:["Sou Matome N3: Grammar, Kanji, Vocab, Reading, Listening","About 3,700 words total by week 22","About 650 kanji total","Register for the July exam in March"]},
- {id:3,jp:"演習",name:"Exam practice",from:23,to:28,targets:["One timed section every weekday","A full timed mock every Saturday","Log every wrong answer with the reason","Long reading passage in 8 minutes or less"]},
- {id:4,jp:"仕上げ",name:"Final weeks",from:29,to:30,targets:["Final full mock on Sat 26 June","Review only: mistake log and grammar notes","Admit card, ID, HB pencils, eraser, watch","Rest well before Sunday 4 July"]}
+ {id:1,jp:"復習",name:"Rebuild N5 & N4",from:1,to:8,targets:["Minna no Nihongo L1–50 again (weeks 1–7)","About 1,500 words (Kaishi 1.5k deck)","About 280 kanji (N5 + N4)","Week 8 checkpoint: at least 60% on an N4 mock"]},
+ {id:2,jp:"学習",name:"N3 content",from:9,to:38,targets:["Weeks 9–20: Sou Matome Grammar + Kanji","Weeks 21–32: Sou Matome Vocabulary + Reading","Weeks 33–38: Listening + Shin Kanzen Master grammar","Register for December around Aug–Sep"]},
+ {id:3,jp:"演習",name:"Exam practice",from:39,to:46,targets:["One timed section every weekday","A full timed mock every Saturday (8 in total)","Log every wrong answer with the reason","Long reading passage in 8 minutes or less"]},
+ {id:4,jp:"仕上げ",name:"Final weeks",from:47,to:48,targets:["Final full mock on Sat 27 Nov","Review only: mistake log and grammar notes","Admit card, ID, HB pencils, eraser, watch","Rest well before Sunday 5 December"]}
 ];
-const WEEK_TITLES=[
- "Diagnostic test, kana check, Minna L1–12","Minna L13–25 (finishes N5)","Minna L26–33 (N4)","Minna L34–41 (holiday week: keep it light)","Minna L42–50 (finishes N4)","N4 mock and fixing weak spots",
- "Sou Matome Grammar + Kanji, book week 1","Sou Matome Grammar + Kanji, book week 2","Sou Matome Grammar + Kanji, book week 3","Sou Matome Grammar + Kanji, book week 4","Sou Matome Grammar + Kanji, book week 5","Sou Matome Grammar + Kanji, book week 6",
- "Sou Matome Vocab + Reading, book week 1 (register for July!)","Sou Matome Vocab + Reading, book week 2","Sou Matome Vocab + Reading, book week 3","Sou Matome Vocab + Reading, book week 4","Sou Matome Vocab + Reading, book week 5","Sou Matome Vocab + Reading, book week 6",
- "Listening book + Shin Kanzen Master grammar","Listening book + Shin Kanzen Master grammar","Listening book + Shin Kanzen Master grammar","Listening book + first full N3 mock",
- "Timed sections + mock 1","Timed sections + mock 2","Timed sections + mock 3","Timed sections + mock 4","Timed sections + mock 5","Timed sections + mock 6",
- "Light review + final mock","Exam week"
-];
-const MINNA=[
- ["Diagnostic: official N4 sample test from jlpt.jp, timed","Kana check (hiragana + katakana), then Minna L1–2","Minna L3–5","Minna L6–8","Minna L9–12"],
- ["Minna L13–15","Minna L16–18","Minna L19–21","Minna L22–23","Minna L24–25"],
- ["Minna L26–27","Minna L28–29","Minna L30–31","Minna L32","Minna L33"],
- ["Minna L34–35","Minna L36–37","Minna L38–39","Minna L40","Minna L41"],
- ["Minna L42–43","Minna L44–45","Minna L46–47","Minna L48","Minna L49–50"],
- ["N4 full mock, timed (jlpt.jp sample or a practice book)","Mark the mock and log every wrong answer","Redo the 3 weakest Minna lessons from the mock","Redo the grammar points you got wrong, 5 sentences each","N4 reading + listening practice set"]
-];
-const MOCKS=["JLPT Official Practice Workbook N3, test 1","Shin Kanzen Master or Sou Matome mock test","Official N3 sample test from jlpt.jp","Any fresh N3 mock book, test 1","Official Practice Workbook N3, test 2 (or a second mock book test)","Any fresh N3 mock book, test 2"];
+const P1_DAYS=27; /* Minna lesson days in weeks 1–7, after the diagnostic */
+const lesFor=k=>[Math.floor((k-1)*50/P1_DAYS)+1,Math.floor(k*50/P1_DAYS)];
+const newIdx=(w,dow,w0)=>(w-w0)*4+dow; /* Mon–Thu are new-content days */
+const bookDay=k=>{const bd=Math.floor(k*30/48);return {b:Math.floor(bd/5)+1,d:bd%5+1,again:k>0&&Math.floor((k-1)*30/48)===bd};};
+const bookWeeks=(w,w0)=>{const a=bookDay(newIdx(w,0,w0)).b,b=bookDay(newIdx(w,3,w0)).b;return a===b?"book week "+a:"book weeks "+a+"–"+b;};
+const WEEK_TITLES=Array.from({length:48},(_,x)=>{const w=x+1;
+ if(w<=7){const ks=[0,1,2,3].map(d=>newIdx(w,d,1)).filter(k=>k>=1);return (w===1?"Diagnostic test, then ":"")+"Minna L"+lesFor(ks[0])[0]+"–"+lesFor(ks[ks.length-1])[1]+" + kanji";}
+ if(w===8)return "N4 mock and fixing weak spots";
+ if(w<=20)return "Sou Matome Grammar + Kanji, "+bookWeeks(w,9);
+ if(w<=32)return "Sou Matome Vocabulary + Reading, "+bookWeeks(w,21)+(w===26?" (July exam: optional)":w===31?" (register for December!)":"");
+ if(w<=38)return "Listening + Shin Kanzen Master grammar"+(w===38?" + first full mock":"");
+ if(w<=46)return "Timed sections + mock "+(w-38);
+ if(w===47)return "Light review + final mock";
+ return "Exam week";});
+const MINNA=[];
+const MOCKS=["JLPT Official Practice Workbook N3, test 1","Shin Kanzen Master or Sou Matome mock test","Official N3 sample test from jlpt.jp","Any fresh N3 mock book, test 1","Official Practice Workbook N3, test 2 (or a second mock book test)","Any fresh N3 mock book, test 2","Retake your lowest-scoring mock, timed","A fresh mock if you have one, otherwise retake test 1"];
 const SECTIONS=[
  ["vocab","Vocabulary section (文字・語彙), timed 30 min","Mark it, then add every missed word to Anki"],
  ["grammar","Grammar section (文法), timed 25 min","Write 2 sentences for each grammar point you missed"],
@@ -482,14 +482,16 @@ const SECTIONS=[
  ["review","Your weakest section again","Pick it from this week's scores, then update the mistake log"]
 ];
 const KEY={
- 0:"Diagnostic day. Your score decides how fast you move through Phase 1.",
- 35:"Checkpoint: N4 mock today. Aim for at least 60%.",
- 41:"Checkpoint: if the N4 mock was well above 60%, you can start Phase 2 early.",
- 84:"Registration: check the July 2027 JLPT dates on jlpt.jp or with your exam centre. In India it usually opens around March.",
- 152:"First full N3 mock. Around 80–95 out of 180 is normal at this stage.",
- 202:"Final full mock. After today, review only.",
- 207:"Pack tonight: admit card, photo ID, HB pencils, eraser, analogue watch.",
- 209:"Boss battle: JLPT N3. You've trained for 210 days. 頑張って！"
+ 0:"Welcome back from your break! Diagnostic day: your score decides how fast you move through Phase 1.",
+ 49:"Checkpoint: N4 mock today. Aim for at least 60%.",
+ 55:"Checkpoint: if the N4 mock was well above 60%, you can start Phase 2 early.",
+ 56:"July exam registration usually opens around now. July is optional practice: your main target is December.",
+ 181:"It's the July JLPT today. If you registered as practice, good luck! Otherwise it's a normal day.",
+ 210:"December registration usually opens around August–September. Check jlpt.jp or your exam centre and register.",
+ 264:"First full N3 mock. Around 80–95 out of 180 is normal at this stage.",
+ 327:"Final full mock. After today, review only.",
+ 334:"Pack tonight: admit card, photo ID, HB pencils, eraser, analogue watch.",
+ 335:"Boss battle: JLPT N3. You've trained for 48 weeks. 頑張って！"
 };
 const TAGS={anki:["単語","Anki"],grammar:["文法","Grammar"],kanji:["漢字","Kanji"],listening:["聴解","Listening"],reading:["読解","Reading"],review:["復習","Review"],mock:["模試","Mock"],vocab:["語彙","Vocab"],fun:["楽しむ","Immersion"],log:["記録","Log"],admin:["準備","Prep"]};
 const U={
@@ -507,91 +509,95 @@ const U={
 const LK={
  ext:(l,u)=>({l,u}),set:(l,set)=>({l,set}),deck:(l,deck,mode)=>({l,deck,mode:mode||"study"}),lib:kind=>({lib:kind}),dyn:(kind,set)=>({dyn:kind,set})
 };
-const MINNA_R=[[null,[1,2],[3,5],[6,8],[9,12]],[[13,15],[16,18],[19,21],[22,23],[24,25]],[[26,27],[28,29],[30,31],[32,32],[33,33]],[[34,35],[36,37],[38,39],[40,40],[41,41]],[[42,43],[44,45],[46,47],[48,48],[49,50]]];
-const K12=281; /* N5 + N4 kanji in the built-in decks */
-const kRange=(wi,dow)=>{const n=wi*5+dow-1;if(n<0)return null;const a=n*10+1;if(a>K12)return null;return [a,Math.min(a+9,K12)];};
-const kSet=r=>({decks:["k5","k4"],from:r[0]-1,to:r[1]});
-const part=(deck,n,of)=>({decks:[deck],part:n,of});
 const T=(tag,t,d,m,links)=>({tag,t,d,m,links:links||[]});
 const FUN=[LK.ext("NHK Easy News",U.nhk),LK.ext("Teppei podcast",U.teppei)];
+const part=(deck,n,of)=>({decks:[deck],part:n,of});
+const K12set=k=>({decks:["k5","k4"],part:k-1,of:P1_DAYS});
+const N4P=[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g)];
+const LOG=T("log","Write in your log","What you did and what confused you",5,[LK.lib("notes")]);
 
 function buildDay(i){
  const w=Math.floor(i/7)+1, dow=i%7; /* 0=Mon … 6=Sun */
  const ph=PHASES.find(p=>w>=p.from&&w<=p.to);
  const tasks=[];
- const ankiNew=ph.id===1?"30 new Kaishi 1.5k cards + all reviews. Suspend cards you already know.":ph.id===2?"20 new N3 vocab cards + all reviews":"10 new cards + all reviews";
- const ankiDeck=ph.id===1?(w<=2?"k5":"k4"):w<=12?"k3":"v3";
- if(i===209){return {w,ph,tasks:[T("admin","Light flashcard review only (10 min)","Don't learn anything new today",10,[LK.deck("N3 grammar cards","g3","browse")]),T("mock","Sit JLPT N3","Arrive early. Vocab → Grammar/Reading → Listening.",140)]};}
+ const ankiNew=ph.id===1?"25 new Kaishi 1.5k cards + all reviews. Suspend cards you already know.":ph.id===2?"15 new N3 vocab cards + all reviews":"10 new cards + all reviews";
+ const ankiDeck=ph.id===1?(w<=3?"k5":"k4"):w<=20?"k3":w<=32?"v3":"g3";
+ if(i===EXAM){return {w,ph,tasks:[T("admin","Light flashcard review only (10 min)","Don't learn anything new today",10,[LK.deck("N3 grammar cards","g3","browse")]),T("mock","Sit JLPT N3","Arrive early. Vocab → Grammar/Reading → Listening.",140)]};}
  tasks.push(T("anki","Anki",ankiNew,20,[LK.deck("Review due cards here",ankiDeck),LK.ext("AnkiWeb",U.ankiweb)]));
  if(ph.id===1){
-  const wi=w-1;
-  if(dow<5){
-   const r=kRange(wi,dow);
-   if(wi<5){
-    const mr=MINNA_R[wi][dow];
-    if(i===0)tasks.push(T("mock",MINNA[wi][dow],"Takes about 2 hours: skip the other tasks today if needed.",120,[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio + answers",U.wb)]));
-    else tasks.push(T("grammar",MINNA[wi][dow],"Re-read the lesson, then write 3–5 sentences of your own",30,[LK.set("Grammar cards for these lessons",{minna:mr}),LK.ext("AOJ "+(wi<2?"N5":"N4")+" videos",wi<2?U.aojN5:U.aojN4),LK.lib("minna")]));
-   }else{
-    const W6=[[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio",U.wb)],[LK.ext("Answer keys",U.wb),LK.lib("notes")],[LK.lib("minna"),LK.deck("Browse N4 grammar","g4","browse")],[LK.deck("N4 grammar cards","g4"),LK.deck("N5 grammar cards","g5")],[LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio",U.wb)]];
-    tasks.push(T(dow===0?"mock":"grammar",MINNA[wi][dow],dow===0?"Takes about 2 hours":"Use your mistake log from Monday",dow===0?120:30,W6[dow]));
-   }
-   if(r)tasks.push(T("kanji","Kanji "+r[0]+"–"+r[1]+" (N5/N4 list)","Readings + 2 example words each",15,[LK.set("Study kanji "+r[0]+"–"+r[1],kSet(r)),LK.dyn("jisho",kSet(r))]));
-   tasks.push(T("listening","One N4 video: AOJ Language School, Nihongo no Mori or JapanesePod101","Commute time is fine",20,[LK.ext("AOJ Language School N4",U.aojN4),LK.ext("Nihongo no Mori N4",U.moriN4),LK.ext("JapanesePod101",U.jpod)]));
-   tasks.push(T("log","Write in your log","What you did and what confused you",5,[LK.lib("notes")]));
-  }else if(dow===5){
-   const ranges=[0,1,2,3,4].map(d=>kRange(wi,d)).filter(Boolean);
-   const mins=wi<5?MINNA_R[wi].filter(Boolean):[];
-   tasks.push(T("review","Weekly review: this week's lessons","Re-test yourself on every grammar point from Mon–Fri",45,mins.length?[LK.set("This week's grammar cards",{union:mins.map(m=>({minna:m}))}),LK.lib("minna")]:[LK.deck("N4 grammar cards","g4")]));
-   tasks.push(T("kanji","Kanji review: all of this week's kanji","Write each from memory",25,ranges.length?[LK.set("This week's kanji",{union:ranges.map(kSet)})]:[LK.deck("N4 kanji cards","k4")]));
-   tasks.push(T("mock",w===6?"Second look at the N4 mock: redo the questions you got wrong":"N4 practice set (one section, timed)","Mark it and log your mistakes",40,[LK.ext("N4 vocab paper (PDF)",U.n4v),LK.ext("N4 grammar + reading paper (PDF)",U.n4g)]));
+  if(w<=7){
+   const lis=T("listening","One N4 video: AOJ Language School, Nihongo no Mori or JapanesePod101","Commute time is fine",15,[LK.ext("AOJ Language School N4",U.aojN4),LK.ext("Nihongo no Mori N4",U.moriN4),LK.ext("JapanesePod101",U.jpod)]);
+   if(dow<4){
+    const k=newIdx(w,dow,1);
+    if(k===0)tasks.push(T("mock","Diagnostic: official N4 sample test from jlpt.jp, timed","Takes about 2 hours: skip the other tasks today if needed.",120,[...N4P,LK.ext("Listening audio + answers",U.wb)]));
+    else{const [a,b]=lesFor(k),r=K12set(k);
+     tasks.push(T("grammar","Minna L"+a+(b>a?"–"+b:""),"Re-read, then write 3–5 sentences of your own",25,[LK.set("Grammar cards for these lessons",{minna:[a,b]}),LK.ext("AOJ "+(b<=25?"N5":"N4")+" videos",b<=25?U.aojN5:U.aojN4),LK.lib("minna")]));
+     tasks.push(T("kanji","N5/N4 kanji, set "+k+" of "+P1_DAYS,"Readings + 2 example words each",15,[LK.set("Study today's kanji",r),LK.dyn("jisho",r)]));
+    }
+    tasks.push(lis,LOG);
+   }else if(dow===4){
+    const ks=[0,1,2,3].map(d=>newIdx(w,d,1)).filter(k=>k>=1),a=lesFor(ks[0])[0],b=lesFor(ks[ks.length-1])[1];
+    tasks.push(T("review","Review day: Minna L"+a+"–"+b,"Re-test yourself on every grammar point from this week",30,[LK.set("This week's grammar cards",{minna:[a,b]}),LK.lib("minna")]));
+    tasks.push(T("kanji","Kanji review: this week's sets","Write each from memory",15,[LK.set("This week's kanji",{union:ks.map(K12set)})]));
+    tasks.push(lis);
+   }else if(dow===5)tasks.push(T("mock","N4 practice set (one section, timed)","Mark it and log your mistakes",40,N4P));
+   else tasks.push(T("fun","30 min of Japanese you enjoy","Anime with Japanese subtitles, a podcast, or NHK Easy News",30,FUN));
   }else{
-   tasks.push(T("fun","30 min of Japanese you enjoy","Anime with Japanese subtitles, a podcast, or NHK Easy News",30,FUN));
-   if(w===6)tasks.push(T("review","Checkpoint: compare your N4 mock score with the 60% target","Decide: start Phase 2 on time or early",10,[LK.lib("notes")]));
+   const W8=[["mock","N4 full mock, timed (jlpt.jp sample or a practice book)","Takes about 2 hours",120,[...N4P,LK.ext("Listening audio",U.wb)]],
+    ["review","Mark the mock and log every wrong answer","The answer keys are on the workbook page",30,[LK.ext("Answer keys",U.wb),LK.lib("notes")]],
+    ["grammar","Redo the 3 weakest Minna lessons from the mock","Re-read, then do the exercises again",30,[LK.lib("minna"),LK.deck("Browse N4 grammar","g4","browse")]],
+    ["grammar","Redo the grammar points you got wrong, 5 sentences each","Say each one out loud",30,[LK.deck("N4 grammar cards","g4"),LK.deck("N5 grammar cards","g5")]],
+    ["review","N4 reading + listening practice set","Then rest: Phase 2 starts on Monday",40,[LK.ext("N4 grammar + reading paper (PDF)",U.n4g),LK.ext("Listening audio",U.wb)]]];
+   if(dow<5)tasks.push(T(...W8[dow]));
+   if(dow===5)tasks.push(T("mock","Second look at the N4 mock: redo the questions you got wrong","Mark it and update your log",40,N4P));
+   if(dow===6){tasks.push(T("fun","30 min of Japanese you enjoy","Anime with Japanese subtitles, a podcast, or NHK Easy News",30,FUN));tasks.push(T("review","Checkpoint: compare your N4 mock score with the 60% target","Decide: start Phase 2 on time or early",10,[LK.lib("notes")]));}
   }
  }else if(ph.id===2){
-  if(dow<5){
-   const d=dow+1;
-   if(w<=12){const b=w-6,n=(w-7)*5+dow;
-    tasks.push(T("grammar","Sou Matome N3 Grammar: week "+b+", day "+d,"Read the patterns, do the exercises, write 3 sentences",20,[LK.set("Today's N3 grammar cards",part("g3",n,30)),LK.dyn("yt",part("g3",n,30)),LK.lib("matome")]));
-    tasks.push(T("kanji","Sou Matome N3 Kanji: week "+b+", day "+d,"Readings + example words",15,[LK.set("Today's N3 kanji cards",part("k3",n,30)),LK.dyn("jisho",part("k3",n,30)),LK.lib("matome")]));
-    tasks.push(T("reading","One NHK Web Easy article","Read it twice, then look up 5 new words",15,[LK.ext("NHK Easy News",U.nhk)]));
-    tasks.push(T("listening","Nihongo no Mori N3 grammar video","Pause and repeat the example sentences",20,[LK.dyn("yt",part("g3",n,30)),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
-   }else if(w<=18){const b=w-12,n=(w-13)*5+dow;
-    tasks.push(T("vocab","Sou Matome N3 Vocabulary: week "+b+", day "+d,"Add words you don't know to Anki",20,[LK.set("Today's N3 words",part("v3",n,30)),LK.lib("matome")]));
-    tasks.push(T("reading","Sou Matome N3 Reading: week "+b+", day "+d,"Time yourself on each passage",15,[LK.lib("matome"),LK.ext("NHK Easy News",U.nhk)]));
-    const kb=(w-13)%6;
-    tasks.push(T("kanji","Kanji review from Sou Matome Kanji, week "+(kb+1),"Write 20 kanji from memory",15,[LK.set("Kanji from book week "+(kb+1),part("k3",kb,6))]));
-    tasks.push(T("listening","Nihongo con Teppei episode, or Nihongo no Mori N3","Listen once without stopping, then again",20,[LK.ext("Teppei podcast",U.teppei),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
-   }else{const n=(w-19)*5+dow;
-    tasks.push(T("listening","Sou Matome N3 Listening: next lesson ("+(n+1)+" of 20)","Do it, then re-listen with the script",25,[LK.lib("matome"),LK.ext("Official listening audio",U.wb)]));
-    tasks.push(T("grammar","Shin Kanzen Master N3 Grammar: next section (about 6 pages)","Mark anything that still feels shaky",20,[LK.set("Review N3 grammar cards",part("g3",n,20)),LK.lib("kanzen")]));
+  const w0=w<=20?9:w<=32?21:33,of=w<=32?48:24;
+  if(dow<4){
+   const k=newIdx(w,dow,w0);
+   if(w<=20){const bd=bookDay(k),sfx=bd.again?" (part 2: exercises)":"";
+    tasks.push(T("grammar","Sou Matome N3 Grammar: week "+bd.b+", day "+bd.d+sfx,"Read the patterns, do the exercises, write 3 sentences",20,[LK.set("Today's N3 grammar cards",part("g3",k,48)),LK.dyn("yt",part("g3",k,48)),LK.lib("matome")]));
+    tasks.push(T("kanji","Sou Matome N3 Kanji: week "+bd.b+", day "+bd.d+sfx,"Readings + example words",15,[LK.set("Today's N3 kanji cards",part("k3",k,48)),LK.dyn("jisho",part("k3",k,48)),LK.lib("matome")]));
+    tasks.push(T("listening","Nihongo no Mori or AOJ N3 grammar video","Pause and repeat the example sentences",15,[LK.dyn("yt",part("g3",k,48)),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
+   }else if(w<=32){const bd=bookDay(k),sfx=bd.again?" (part 2: re-read + exercises)":"";
+    tasks.push(T("vocab","Sou Matome N3 Vocabulary: week "+bd.b+", day "+bd.d+sfx,"Add words you don't know to Anki",20,[LK.set("Today's N3 words",part("v3",k,48)),LK.lib("matome")]));
+    tasks.push(T("reading","Sou Matome N3 Reading: week "+bd.b+", day "+bd.d+sfx,"Time yourself on each passage",15,[LK.lib("matome"),LK.ext("NHK Easy News",U.nhk)]));
+    tasks.push(T("listening","Nihongo con Teppei episode, or an AOJ N3 video","Listen once without stopping, then again",15,[LK.ext("Teppei podcast",U.teppei),LK.ext("AOJ Language School N3",U.aojN3),LK.ext("Nihongo no Mori N3",U.moriN3)]));
+   }else{const n=Math.floor(k*20/24)+1,again=k>0&&Math.floor((k-1)*20/24)+1===n;
+    tasks.push(T("listening","Sou Matome N3 Listening: lesson "+n+" of 20"+(again?" (second listen with the script)":""),"Do it, then re-listen with the script",20,[LK.lib("matome"),LK.ext("Official listening audio",U.wb)]));
+    tasks.push(T("grammar","Shin Kanzen Master N3 Grammar: next section (about 4 pages)","Mark anything that still feels shaky",20,[LK.set("Review N3 grammar cards",part("g3",k,24)),LK.lib("kanzen")]));
     tasks.push(T("reading","NHK Web Easy article or a Tadoku level 2–3 reader","15 minutes, no dictionary on the first pass",15,[LK.ext("NHK Easy News",U.nhk),LK.ext("Tadoku readers",U.tadoku)]));
    }
-   tasks.push(T("log","Write in your log","What you did and what confused you",5,[LK.lib("notes")]));
+   tasks.push(LOG);
+  }else if(dow===4){
+   const ks=[0,1,2,3].map(d=>newIdx(w,d,w0));
+   if(w<=20)tasks.push(T("review","Review day: this week's grammar + kanji","Redo the exercises you got wrong",35,[LK.set("This week's grammar + kanji",{union:ks.flatMap(k=>[part("g3",k,48),part("k3",k,48)])}),LK.lib("matome")]));
+   else if(w<=32)tasks.push(T("review","Review day: this week's words + reading passages","Re-read the passages, timed",35,[LK.set("This week's N3 words",{union:ks.map(k=>part("v3",k,48))}),LK.lib("matome")]));
+   else tasks.push(T("review","Review day: this week's grammar + listening scripts","Shadow one listening script out loud",35,[LK.set("This week's grammar review",{union:ks.map(k=>part("g3",k,24))}),LK.lib("kanzen")]));
+   tasks.push(T("listening","15 min of relaxed listening","A podcast or video you enjoy",15,[LK.ext("Teppei podcast",U.teppei),LK.ext("AOJ Language School N3",U.aojN3)]));
   }else if(dow===5){
-   if(w===22){tasks.push(T("mock","First full N3 mock, timed (about 2 h 20 min)","Use the Official Practice Workbook or a mock book",140,[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)]));tasks.push(T("review","Mark the mock and start your mistake log","Write down each wrong answer and the reason",30,[LK.lib("notes")]));}
-   else if(w<=12){const n0=(w-7)*5;tasks.push(T("review","Sou Matome day 6 + the weekly review test (both books)","Check answers, then redo the ones you got wrong",60,[LK.set("This week's grammar + kanji",{union:[0,1,2,3,4].flatMap(k=>[part("g3",n0+k,30),part("k3",n0+k,30)])}),LK.lib("matome")]));tasks.push(T("mock","One timed N3 practice section","Rotate: vocab, grammar, reading, listening",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
-   else if(w<=18){const n0=(w-13)*5;tasks.push(T("review","Sou Matome day 6 + the weekly review test (both books)","Check answers, then redo the ones you got wrong",60,[LK.set("This week's N3 words",{union:[0,1,2,3,4].map(k=>part("v3",n0+k,30))}),LK.lib("matome")]));tasks.push(T("mock","One timed N3 practice section","Rotate: vocab, grammar, reading, listening",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
-   else{const n0=(w-19)*5;tasks.push(T("review","Week review: listening lessons + Shin Kanzen Master sections","Redo the questions you got wrong",60,[LK.set("This week's grammar review",{union:[0,1,2,3,4].map(k=>part("g3",n0+k,20))}),LK.lib("kanzen")]));tasks.push(T("mock","One timed N3 practice section","Pick your weakest section",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));}
+   if(w===38){tasks.push(T("mock","First full N3 mock, timed (about 2 h 20 min)","Use the Official Practice Workbook or a mock book",140,[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)]));tasks.push(T("review","Mark the mock and start your mistake log","Write down each wrong answer and the reason",30,[LK.lib("notes")]));}
+   else tasks.push(T("mock","One timed N3 practice section","Rotate: vocab, grammar, reading, listening",40,[LK.ext("N3 question examples (PDF)",U.n3m)]));
   }else{
    tasks.push(T("fun","30 min of Japanese you enjoy","Try Japanese subtitles only",30,FUN));
-   if(w===22)tasks.push(T("review","Read your mistake log once","Circle the 3 patterns you miss most",15,[LK.lib("notes")]));
+   if(w===38)tasks.push(T("review","Read your mistake log once","Circle the 3 patterns you miss most",15,[LK.lib("notes")]));
   }
  }else if(ph.id===3){
-  const m=w-23;
+  const m=w-39;
   if(dow<5){
    const s=SECTIONS[dow];
    const SL=[[LK.ext("N3 vocab paper (PDF)",U.n3v),LK.deck("Due N3 vocab cards","v3")],[LK.ext("N3 grammar paper (PDF)",U.n3g),LK.deck("Due N3 grammar cards","g3")],[LK.ext("N3 reading paper (PDF)",U.n3r)],[LK.ext("N3 listening paper (PDF)",U.n3l),LK.ext("Audio + script",U.wb)],[LK.ext("All N3 papers + answers",U.wb),LK.lib("notes")]];
    tasks.push(T(s[0],s[1],s[2],s[0]==="reading"?45:s[0]==="listening"?40:30,SL[dow]));
    tasks.push(T("grammar","Grammar flashcards: N3 points from your mistake log","15 min",15,[LK.deck("N3 grammar cards","g3"),LK.deck("Search N3 grammar","g3","browse")]));
-   tasks.push(T("log","Update your mistake log","Every wrong answer + why",5,[LK.lib("notes")]));
+   tasks.push(LOG);
   }else if(dow===5){
-   const ML=[[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)],[LK.lib("matome"),LK.lib("kanzen")],[LK.ext("2009 sample questions",U.s09),LK.ext("Question examples (PDF)",U.n3m)],[LK.lib("mock")],[LK.ext("Workbook page",U.wb),LK.lib("workbook")],[LK.lib("mock")]];
+   const ML=[[LK.ext("Vocab (PDF)",U.n3v),LK.ext("Grammar (PDF)",U.n3g),LK.ext("Reading (PDF)",U.n3r),LK.ext("Listening (PDF)",U.n3l),LK.ext("Audio + answers",U.wb)],[LK.lib("matome"),LK.lib("kanzen")],[LK.ext("2009 sample questions",U.s09),LK.ext("Question examples (PDF)",U.n3m)],[LK.lib("mock")],[LK.ext("Workbook page",U.wb),LK.lib("workbook")],[LK.lib("mock")],[LK.lib("notes"),LK.lib("workbook")],[LK.lib("mock"),LK.ext("Workbook page",U.wb)]];
    tasks.push(T("mock","Full N3 mock #"+(m+1)+", timed: "+MOCKS[m],"Exam conditions: no phone, keep to the section times",140,ML[m]));
    tasks.push(T("review","Mark the mock and record your 3 section scores","Each section needs at least 19/60, and 95/180 overall",20,[LK.lib("notes")]));
   }else{tasks.push(T("review","Review this week's mistake log","Re-test yourself on the last 7 days of mistakes",30,[LK.lib("notes")]));tasks.push(T("fun","20 min of relaxed listening","A podcast or drama, just for fun",20,FUN));}
  }else{
-  if(w===29){
+  if(w===47){
    const RL=[[LK.deck("N3 vocab cards","v3","browse"),LK.deck("N3 kanji cards","k3","browse")],[LK.deck("N3 grammar cards","g3","browse")],[LK.ext("N3 reading paper (PDF)",U.n3r)],[LK.ext("N3 listening paper (PDF)",U.n3l),LK.ext("Audio",U.wb)],[LK.deck("N3 grammar cards","g3","browse"),LK.lib("notes")]];
    if(dow<5)tasks.push(T("review",["Mistake log: vocab and kanji","Mistake log: grammar","Reading: 2 long passages, timed","Listening: redo the hardest questions from your mocks","Grammar notes: read them all once"][dow],"Review only, nothing new",40,RL[dow]));
    else if(dow===5)tasks.push(T("mock","Final full N3 mock, timed","Then mark it and note your last weak spots",160,[LK.ext("Workbook page",U.wb),LK.lib("workbook"),LK.lib("mock")]));
@@ -663,7 +669,7 @@ let lastStamped=-1;
 
 function renderStats(){
  const t=todayIdx();
- document.getElementById("s-left").textContent=Math.max(0,209-t);
+ document.getElementById("s-left").textContent=Math.max(0,EXAM-t);
  const tt=totals();
  document.getElementById("s-done").textContent=tt.days;
  document.getElementById("s-bar").style.width=(tt.days/TOTAL*100).toFixed(1)+"%";
@@ -680,9 +686,9 @@ function renderStats(){
 }
 function cell(i,opts){
  const n=DAYS[i].tasks.length,d=doneCount(i),t=todayIdx();
- const b=el("button",{class:"cell"+(i===209?" exam":isDone(i)?" done":"")+(i===t?" today":"")+(opts&&opts.sel&&i===sel?" sel":""),type:"button","aria-label":fmtLong.format(dateOf(i))+": "+d+" of "+n+" tasks done",onclick:()=>{sel=i;location.hash="#today";render();window.scrollTo({top:0});}});
- if(d>0&&!isDone(i)&&i!==209)b.append(el("span",{class:"fill",style:"height:"+(d/n*100)+"%"}));
- b.append(el("span",{class:"n",text:isDone(i)&&i!==209?"済":String(dateOf(i).getUTCDate())}));
+ const b=el("button",{class:"cell"+(i===EXAM?" exam":isDone(i)?" done":"")+(i===t?" today":"")+(opts&&opts.sel&&i===sel?" sel":""),type:"button","aria-label":fmtLong.format(dateOf(i))+": "+d+" of "+n+" tasks done",onclick:()=>{sel=i;location.hash="#today";render();window.scrollTo({top:0});}});
+ if(d>0&&!isDone(i)&&i!==EXAM)b.append(el("span",{class:"fill",style:"height:"+(d/n*100)+"%"}));
+ b.append(el("span",{class:"n",text:isDone(i)&&i!==EXAM?"済":String(dateOf(i).getUTCDate())}));
  return b;
 }
 function renderToday(){
@@ -691,11 +697,11 @@ function renderToday(){
  card.dataset.el=["wind","geo","electro","pyro"][D.ph.id-1];
  const wasDone=isDone(i);
  const head=el("div",{class:"dayhead"},
-  el("div",null,el("div",{class:"daymeta"},"DAY "+(i+1)+" / 210 · WEEK "+D.w+" · ",el("span",{class:"realm",text:REALMS[D.ph.id-1].toUpperCase()}),i===209?" · BOSS BATTLE":" · DAILY QUESTS"),
+  el("div",null,el("div",{class:"daymeta"},"DAY "+(i+1)+" / "+TOTAL+" · WEEK "+D.w+" · ",el("span",{class:"realm",text:REALMS[D.ph.id-1].toUpperCase()}),i===EXAM?" · BOSS BATTLE":" · DAILY QUESTS"),
    el("div",{class:"daydate",text:fmtLong.format(dateOf(i)).replace(/ \d{4}$/,"")}),
    el("p",{class:"focus",text:"This week: "+WEEK_TITLES[D.w-1]})));
  card.append(head);
- if(t<0&&i===0)card.append(el("div",{class:"banner",text:"Your plan starts in "+(-t)+" day"+(t===-1?"":"s")+". Here's day 1, so you can see what's coming."}));
+ if(t<0&&i===0)card.append(el("div",{class:"banner",text:"Enjoy your break! Your plan starts in "+(-t)+" day"+(t===-1?"":"s")+", on Monday 4 January. Here's day 1, so you can see what's coming."}));
  if(KEY[i])card.append(el("div",{class:"banner key",text:KEY[i]}));
  const ul=el("ul",{class:"tasks"});
  const b=bits(i);
@@ -714,7 +720,7 @@ function renderToday(){
  card.append(ul);
  const total=D.tasks.reduce((a,x)=>a+x.m,0);
  card.append(el("p",{class:"muted",style:"margin:12px 0 0;font-size:13px",text:"About "+total+" minutes in total."}));
- if(wasDone&&i!==209){const st=el("div",{class:"stamp"+(lastStamped===i?" pop":""),"aria-label":"Day complete"},el("div",null,"済",el("small",{text:"DONE"})));card.append(st);}
+ if(wasDone&&i!==EXAM){const st=el("div",{class:"stamp"+(lastStamped===i?" pop":""),"aria-label":"Day complete"},el("div",null,"済",el("small",{text:"DONE"})));card.append(st);}
  const nav=el("div",{class:"daynav"},
   el("button",{class:"btn",type:"button",onclick:()=>{sel=Math.max(0,sel-1);render();}},"← Previous day"),
   el("button",{class:"btn",type:"button",onclick:()=>{sel=Math.min(TOTAL-1,sel+1);render();}},"Next day →"));
@@ -759,15 +765,15 @@ const TESTS=[
 const MAT=[
  {h:"Anki decks to download",items:[
   {n:"Kaishi 1.5k",jp:"N5–N4 core vocab",when:"Phase 1",p:"1,500 beginner words with audio. Download the .apkg from the Releases page and open it with Anki.",u:"https://github.com/donkuri/Kaishi/releases/"},
-  {n:"Open Anki JLPT decks",jp:"N5–N1 vocab by level",when:"Phase 2 · N3 deck",p:"Free vocabulary decks split by JLPT level. Use the N3 deck from week 7. On AnkiWeb, search for “Open Anki JLPT”.",u:"https://github.com/jamsinclair/open-anki-jlpt-decks"},
+  {n:"Open Anki JLPT decks",jp:"N5–N1 vocab by level",when:"Phase 2 · N3 deck",p:"Free vocabulary decks split by JLPT level. Use the N3 deck from week 9. On AnkiWeb, search for “Open Anki JLPT”.",u:"https://github.com/jamsinclair/open-anki-jlpt-decks"},
   {n:"JLPT N5–N1 vocabulary decks",jp:"by level",when:"Alternative",p:"Another free set of vocab decks by JLPT level. Use it if the Open Anki decks don't suit you.",u:"https://github.com/coolmule0/JLPT-N5-N1-Japanese-Vocabulary-Anki"},
   {n:"Tango N3 sentence deck",jp:"単語 N3 · Ankidrone Essentials",when:"Phase 2 (optional)",p:"N3 words with full example sentences and audio. It's big, so use it only if you finish the main N3 deck early.",u:"https://tatsumoto-ren.github.io/blog/ankidrone-essentials.html"}
  ]},
  {h:"Books to buy",items:[
-  {n:"Minna no Nihongo I & II",jp:"みんなの日本語 初級 I・II",when:"Phase 1 · weeks 1–6",p:"Probably the books you used at SNRC. Book I covers N5, Book II covers N4. Reuse your old copies if you still have them.",u:"https://www.amazon.in/s?k=Minna+no+Nihongo+Shokyu"},
-  {n:"Nihongo Sou Matome N3 (5 books)",jp:"日本語総まとめ N3",when:"Phase 2 · weeks 7–22",p:"Grammar, Kanji, Vocabulary, Reading, Listening. Short daily lessons that fit this plan. Buy Grammar + Kanji first, the rest by March.",u:"https://www.amazon.in/s?k=Nihongo+Soumatome+N3"},
-  {n:"Shin Kanzen Master N3 Grammar",jp:"新完全マスター文法 N3",when:"Phase 2 · weeks 19–22",p:"Deeper grammar practice with exam-style questions. Use it after Sou Matome Grammar.",u:"https://www.amazon.in/s?k=Shin+Kanzen+Master+N3+Grammar"},
-  {n:"JLPT Official Practice Workbook N3",jp:"日本語能力試験 公式問題集 N3",when:"Phase 3 · weeks 22–29",p:"Real past-style tests from the exam organisers. Use it for your Saturday mocks.",u:"https://www.amazon.in/s?k=JLPT+Official+Practice+Workbook+N3"}
+  {n:"Minna no Nihongo I & II",jp:"みんなの日本語 初級 I・II",when:"Phase 1 · weeks 1–8",p:"Probably the books you used at SNRC. Book I covers N5, Book II covers N4. Reuse your old copies if you still have them.",u:"https://www.amazon.in/s?k=Minna+no+Nihongo+Shokyu"},
+  {n:"Nihongo Sou Matome N3 (5 books)",jp:"日本語総まとめ N3",when:"Phase 2 · weeks 9–38",p:"Grammar, Kanji, Vocabulary, Reading, Listening. Short daily lessons that fit this plan. Buy Grammar + Kanji first, the rest by March.",u:"https://www.amazon.in/s?k=Nihongo+Soumatome+N3"},
+  {n:"Shin Kanzen Master N3 Grammar",jp:"新完全マスター文法 N3",when:"Phase 2 · weeks 33–38",p:"Deeper grammar practice with exam-style questions. Use it after Sou Matome Grammar.",u:"https://www.amazon.in/s?k=Shin+Kanzen+Master+N3+Grammar"},
+  {n:"JLPT Official Practice Workbook N3",jp:"日本語能力試験 公式問題集 N3",when:"Phase 3 · weeks 38–47",p:"Real past-style tests from the exam organisers. Use it for your Saturday mocks.",u:"https://www.amazon.in/s?k=JLPT+Official+Practice+Workbook+N3"}
  ]},
  {h:"Free apps and decks",items:[
   {n:"Anki",jp:"単語 · every day",when:"All phases",p:"Spaced-repetition flashcards. 20 minutes every day, no skipping.",u:"https://apps.ankiweb.net/"},
@@ -778,8 +784,8 @@ const MAT=[
  ]},
  {h:"Free listening and reading",items:[
   {n:"Official JLPT sample tests",jp:"jlpt.jp",when:"Day 1, week 6, phase 3",p:"Free sample questions and audio for every level, from the official site.",u:"https://www.jlpt.jp/e/samples/forlearners.html"},
-  {n:"AOJ Language School: N4",jp:"YouTube · JLPT lessons",when:"Phase 1 · weeks 3–6",p:"JLPT lesson videos from the AOJ Language School channel. This link opens their N4 videos.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n4"},
-  {n:"AOJ Language School: N3",jp:"YouTube · JLPT lessons",when:"Phase 2 onwards",p:"The same channel's N3 videos. Use them from week 7 for grammar and listening.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n3"},
+  {n:"AOJ Language School: N4",jp:"YouTube · JLPT lessons",when:"Phase 1 · weeks 1–8",p:"JLPT lesson videos from the AOJ Language School channel. This link opens their N4 videos.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n4"},
+  {n:"AOJ Language School: N3",jp:"YouTube · JLPT lessons",when:"Phase 2 onwards",p:"The same channel's N3 videos. Use them from week 9 for grammar and listening.",u:"https://www.youtube.com/@AOJLanguageSchool/search?query=n3"},
   {n:"Nihongo no Mori",jp:"日本語の森 · YouTube",when:"Phases 1–2",p:"Grammar and JLPT-prep videos in Japanese, sorted by level.",u:"https://www.youtube.com/results?search_query=%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AE%E6%A3%AE+N3"},
   {n:"Nihongo con Teppei",jp:"podcast",when:"Phase 2 onwards",p:"Short, slow podcast episodes all in Japanese. Good for commutes.",u:"https://www.youtube.com/results?search_query=Nihongo+con+Teppei+for+beginners"},
   {n:"NHK News Web Easy",jp:"NHKやさしいことば",when:"Phase 2 onwards",p:"Daily news in simple Japanese with furigana and audio.",u:"https://www3.nhk.or.jp/news/easy/"},
@@ -811,7 +817,7 @@ const MAT=[
  const r=document.getElementById("exam");
  const tbl=(head,rows)=>el("div",{class:"tablewrap"},el("table",null,el("thead",null,el("tr",null,...head.map(h=>el("th",{text:h})))),el("tbody",null,...rows.map(row=>el("tr",null,...row.map((c,ix)=>el("td",{class:ix>0&&/^\d/.test(c)?"num":"",text:c})))))));
  r.append(el("div",{class:"sect",style:"margin-top:12px"},el("h3",{style:"font-size:18px",text:"Key dates"}),
-  tbl(["Date","What"],[["Mon 7 Dec 2026","Day 1 of the plan"],["Early March 2027","Registration for the July exam usually opens. Check jlpt.jp or your exam centre for exact dates."],["Sun 4 July 2027","JLPT N3 (main target)"],["Sun 5 Dec 2027","JLPT N3 (backup date)"]])));
+  tbl(["Date","What"],[["Mon 4 Jan 2027","Day 1 of the plan"],["Around March 2027","Registration for the July exam usually opens. July is optional practice."],["Sun 4 July 2027","JLPT N3 (optional practice, only if you feel ready)"],["Around Aug–Sep 2027","Registration for the December exam usually opens. Check jlpt.jp or your exam centre for exact dates."],["Sun 5 Dec 2027","JLPT N3 (main target)"]])));
  r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"N3 test format"}),
   tbl(["Section","Japanese","Time"],[["Language knowledge: vocabulary","言語知識（文字・語彙）","30 min"],["Language knowledge: grammar + reading","言語知識（文法）・読解","70 min"],["Listening","聴解","40 min"]])));
  r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"How it's scored"}),
@@ -822,7 +828,7 @@ const MAT=[
   el("li",{text:"If you miss a day, don't do two days at once. Do your Anki and carry on from today's plan."}),
   el("li",{text:"Write every wrong answer and the reason in your mistake log. Re-read it on Sundays."}),
   el("li",{text:"Do mocks under real conditions: timed, no phone, no pausing the audio."}),
-  el("li",{text:"Backup rule: if your mocks are still below about 100/180 at the end of May, sit the July exam as practice and aim for 5 December 2027. Repeat phase 3 from August to November."}));
+  el("li",{text:"Backup rule: if your mocks are still below about 100/180 at the end of October, sit December as practice and aim for July 2028."}));
  r.append(el("div",{class:"sect"},el("h3",{style:"font-size:18px",text:"Rules for the plan"}),rules));
 })();
 
@@ -1187,16 +1193,16 @@ function mascotSay(text,cheer){
 function streakNow(){const t=todayIdx();let s=0,i=Math.min(t,TOTAL-1);if(i>=0&&!isDone(i))i--;while(i>=0&&isDone(i)){s++;i--;}return s;}
 function contextLine(){
  const t=todayIdx();
- if(t<0)return "Your adventure starts in "+(-t)+" day"+(t===-1?"":"s")+"! Take a peek at Day 1 so you know what's coming ✧";
- if(t>209)return "You finished the whole adventure, "+PLAYER+". I'm so proud of you! お疲れさま ✧";
- if(t===209)return "Boss battle day! Breathe, read every question carefully, and trust your training. 頑張って！";
+ if(t<0)return "Enjoy your break, "+PLAYER+"! Your adventure starts in "+(-t)+" day"+(t===-1?"":"s")+", on Monday 4 January ✧";
+ if(t>EXAM)return "You finished the whole adventure, "+PLAYER+". I'm so proud of you! お疲れさま ✧";
+ if(t===EXAM)return "Boss battle day! Breathe, read every question carefully, and trust your training. 頑張って！";
  const n=DAYS[t].tasks.length,d=doneCount(t),h=new Date().getHours();
  if(d===n)return "Today's quests are all cleared! すごい！ You've earned a wish ✦";
  if(d>0)return d+" of "+n+" quests done today. Keep going, you're on a roll!";
  return h<12?"おはよう、"+PLAYER+"！ Today's quests are ready. Start with 20 minutes of Anki?":h<18?"こんにちは、"+PLAYER+"！ Even one quest today keeps your streak alive.":"こんばんは、"+PLAYER+"！ There's still time for a quest or two. Just the Anki one counts!";
 }
 function randomLine(){
- const tt=totals(),t=todayIdx(),left=209-t,st=streakNow();
+ const tt=totals(),t=todayIdx(),left=EXAM-t,st=streakNow();
  const dyn=[tt.learned>0?"You've learned "+tt.learned+" flashcards so far. That's real progress!":null,tt.ar>1?"AR "+tt.ar+" already! Look how far you've come.":null,
   t>=0&&left>0?left+" days until the boss battle. You've got this!":null,st>=2?st+"-day streak! Don't break the chain~":null].filter(Boolean);
  const pool=M_LINES.concat(dyn,dyn).filter(x=>x!==mLast);
@@ -1223,6 +1229,7 @@ window.addEventListener("hashchange",route);
 route();render();renderLib();connect();
 })();
 </script>
+
 
 </body>
 </html>
